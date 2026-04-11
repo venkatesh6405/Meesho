@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - meesho</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 40px;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+        }
+
+        /* Logo */
+        .logo h2 {
+            color: #f43397;
+            font-size: 38px;
+            width: 180px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        /* Search */
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 4px 12px;
+            border-radius: 5px;
+            width: 480px;
+            position: relative;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            margin-left: 10px;
+            width: 100%;
+            padding: 8px 4px;
+            color: #353543;
+        }
+
+        .search-box:hover {
+            border-color: #f43397;
+            box-shadow: 0 0 8px rgba(224, 73, 166, 0.35);
+        }
+
+        .search-box i.fa-search {
+            color: #aaa;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* Search Dropdown */
+        .search-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 100%;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 9999;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .search-dropdown.visible {
+            display: block;
+        }
+
+        .sd-section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #aaa;
+            text-transform: uppercase;
+            padding: 10px 14px 4px;
+            letter-spacing: .5px;
+        }
+
+        .sd-popular-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 4px 14px 10px;
+        }
+
+        .sd-chip {
+            background: #fce4ec;
+            color: #c2185b;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .sd-chip:hover {
+            background: #f48fb1;
+            color: #fff;
+        }
+
+        .sd-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #333;
+            border-top: 1px solid #f5f5f5;
+            transition: background .15s;
+        }
+
+        .sd-item:hover {
+            background: #fce4ec;
+        }
+
+        .sd-item i {
+            color: #aaa;
+            font-size: 13px;
+            width: 16px;
+            text-align: center;
+        }
+
+        .sd-item mark {
+            background: #f8bbd0;
+            border-radius: 2px;
+            padding: 0 1px;
+        }
+
+        .sd-name {
+            font-weight: 600;
+        }
+
+        .sd-empty {
+            padding: 20px 14px;
+            color: #aaa;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        /* Right Icons */
+        .nav-icons {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .icon-item {
+            text-align: center;
+            font-size: 15px;
+            cursor: pointer;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .icon-item i {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 3px;
+            color: #555;
+        }
+
+        .icon-item:hover,
+        .icon-item a:hover {
+            color: #f43397;
+        }
+
+        .icon-item:hover i {
+            color: #f43397;
+        }
+
+        .no-underline {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Profile dropdown */
+        .profile-container {
+            position: relative;
+        }
+
+        .log {
+            display: none;
+            position: absolute;
+            top: calc(100% + 14px);
+            right: 0;
+            width: 240px;
+            background: #fff;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+            border-radius: 10px;
+            z-index: 1000;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .log-header {
+            background: linear-gradient(135deg, #9c1a7f, #f43397);
+            padding: 16px 18px;
+            color: #fff;
+        }
+
+        .log-header h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .log-header small {
+            font-size: 11px;
+            opacity: .85;
+        }
+
+        .log-signup-btn {
+            display: block;
+            width: calc(100% - 36px);
+            margin: 12px 18px 0;
+            font-size: 13px;
+            background: #fff;
+            color: #9c1a7f;
+            border: none;
+            padding: 9px 0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 800;
+            letter-spacing: .03em;
+            transition: background .2s, color .2s;
+        }
+
+        .log-signup-btn:hover {
+            background: #fce4ec;
+        }
+
+        .log-menu {
+            padding: 6px 0;
+        }
+
+        .log-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #333;
+            padding: 10px 18px;
+            font-size: 13px;
+            transition: background .15s;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .log-menu a i {
+            color: #f43397;
+            width: 16px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .log-menu a:hover {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .log-menu a.danger {
+            color: #c62828;
+        }
+
+        .log-menu a.danger i {
+            color: #c62828;
+        }
+
+        .log-menu .notif-badge {
+            margin-left: auto;
+            background: #f43397;
+            color: #fff;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+        }
+
+        .show {
+            display: block;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            background: #fff;
+            padding: 10px 24px;
+            font-size: 13px;
+            color: #888;
+            border-bottom: 1px solid #eee;
+        }
+
+        .breadcrumb a {
+            color: #f43397;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb span {
+            margin: 0 6px;
+        }
+
+        /* ===== PAGE LAYOUT ===== */
+        .account-page {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 20px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .profile-sidebar {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 16px;
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9c1a7f, #f43397);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .profile-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .profile-email {
+            font-size: 11px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 8px;
+            font-size: 13px;
+            color: #555;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all .2s;
+            cursor: pointer;
+        }
+
+        .sidebar-menu li a:hover {
+            background: #fce4ec;
+            color: #f43397;
+        }
+
+        .sidebar-menu li a.active {
+            background: #fce4ec;
+            color: #f43397;
+            font-weight: 700;
+        }
+
+        .sidebar-menu li a i {
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* ===== PAGE SECTIONS ===== */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ===== SHARED CARD ===== */
+        .section-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .section-card h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .section-card .subtitle {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 18px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 16px 0;
+        }
+
+        /* ===== STATS STRIP ===== */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            background: #fff;
+            border-radius: 8px;
+            padding: 14px 16px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+            text-align: center;
+            border-top: 3px solid #f43397;
+        }
+
+        .stat-box .s-num {
+            font-size: 22px;
+            font-weight: 800;
+            color: #f43397;
+        }
+
+        .stat-box .s-lbl {
+            font-size: 11px;
+            color: #888;
+            margin-top: 3px;
+        }
+
+        /* ===== ORDERS ===== */
+        .orders-header {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px 20px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+            margin-bottom: 16px;
+        }
+
+        .orders-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #222;
+        }
+
+        .orders-header p {
+            font-size: 12px;
+            color: #888;
+            margin-top: 3px;
+        }
+
+        .order-search {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 7px 12px;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .order-search input {
+            border: none;
+            outline: none;
+            font-size: 13px;
+            flex: 1;
+        }
+
+        .tab-filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .tab-btn {
+            padding: 7px 16px;
+            border-radius: 20px;
+            border: 1.5px solid #ddd;
+            background: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            color: #666;
+        }
+
+        .tab-btn:hover {
+            border-color: #f43397;
+            color: #f43397;
+        }
+
+        .tab-btn.active {
+            background: #f43397;
+            border-color: #f43397;
+            color: #fff;
+        }
+
+        .order-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+            margin-bottom: 14px;
+            overflow: hidden;
+            transition: box-shadow .2s;
+            animation: fadeUp .35s ease both;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 4px 16px rgba(244, 51, 151, .12);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .order-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-meta-group {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .om-field label {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: #aaa;
+            margin-bottom: 3px;
+        }
+
+        .om-field span {
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .om-field .order-id-val {
+            color: #f43397;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .03em;
+        }
+
+        .badge-delivered {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+        .badge-shipped {
+            background: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #90caf9;
+        }
+
+        .badge-processing {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ffcc80;
+        }
+
+        .badge-cancelled {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        .order-products {
+            padding: 14px 20px;
+        }
+
+        .prod-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+
+        .prod-row:last-child {
+            border-bottom: none;
+        }
+
+        .prod-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid #eee;
+            flex-shrink: 0;
+        }
+
+        .prod-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .prod-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .prod-sub {
+            font-size: 11px;
+            color: #888;
+            margin-top: 3px;
+        }
+
+        .prod-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .prod-price .mrp-strike {
+            font-size: 11px;
+            color: #aaa;
+            text-decoration: line-through;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .delivery-tracker {
+            padding: 12px 20px 16px;
+            border-top: 1px solid #f5f5f5;
+            background: #fafafa;
+        }
+
+        .tracker-label {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .tracker-steps {
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .t-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .t-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .t-dot.done {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        .t-dot.active {
+            background: #f43397;
+            color: #fff;
+        }
+
+        .t-dot.future {
+            background: #e0e0e0;
+            color: #aaa;
+        }
+
+        .t-label {
+            font-size: 10px;
+            text-align: center;
+            color: #aaa;
+            font-weight: 500;
+        }
+
+        .t-label.done {
+            color: #4caf50;
+            font-weight: 700;
+        }
+
+        .t-label.active {
+            color: #f43397;
+            font-weight: 700;
+        }
+
+        .t-line {
+            position: absolute;
+            top: 13px;
+            left: calc(50% + 13px);
+            right: calc(-50% + 13px);
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        .t-line.done {
+            background: #4caf50;
+        }
+
+        .order-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-top: 1px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-total {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .order-total strong {
+            font-size: 16px;
+            color: #222;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all .2s;
+        }
+
+        .btn-primary {
+            background: #f43397;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #c2185b;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: #f43397;
+            border: 1.5px solid #f43397;
+        }
+
+        .btn-outline:hover {
+            background: #fce4ec;
+        }
+
+        .btn-danger {
+            background: #fff;
+            color: #c62828;
+            border: 1.5px solid #ef9a9a;
+        }
+
+        .btn-danger:hover {
+            background: #ffebee;
+        }
+
+        .empty-orders {
+            background: #fff;
+            border-radius: 8px;
+            padding: 80px 20px;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+            display: none;
+        }
+
+        .empty-orders i {
+            font-size: 60px;
+            color: #f8bbd0;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .empty-orders h3 {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .empty-orders p {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        /* ===== MY PROFILE ===== */
+        .profile-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1/-1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 14px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #333;
+            outline: none;
+            transition: border-color .2s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #f43397;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .avatar-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px dashed #e0e0e0;
+        }
+
+        .big-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9c1a7f, #f43397);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .avatar-text h3 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .avatar-text p {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            margin-top: 6px;
+        }
+
+        /* ===== WISHLIST ===== */
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+        }
+
+        .wish-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+            overflow: hidden;
+            transition: all .2s;
+            animation: fadeUp .35s ease both;
+        }
+
+        .wish-card:hover {
+            box-shadow: 0 4px 14px rgba(244, 51, 151, .15);
+            transform: translateY(-2px);
+        }
+
+        .wish-img-wrap {
+            position: relative;
+        }
+
+        .wish-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .wish-remove {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+            color: #c62828;
+            font-size: 13px;
+            transition: all .2s;
+        }
+
+        .wish-remove:hover {
+            background: #ffebee;
+        }
+
+        .wish-body {
+            padding: 10px 12px;
+        }
+
+        .wish-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #222;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wish-price {
+            font-size: 14px;
+            font-weight: 800;
+            color: #333;
+            margin-top: 4px;
+        }
+
+        .wish-price .ws {
+            font-size: 11px;
+            color: #aaa;
+            text-decoration: line-through;
+            font-weight: 400;
+            margin-left: 3px;
+        }
+
+        .wish-price .disc {
+            font-size: 11px;
+            color: #4caf50;
+            font-weight: 700;
+            margin-left: 3px;
+        }
+
+        .wish-add {
+            width: 100%;
+            margin-top: 8px;
+            padding: 7px;
+            border: 1.5px solid #f43397;
+            background: #fff;
+            color: #f43397;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .wish-add:hover {
+            background: #f43397;
+            color: #fff;
+        }
+
+        /* ===== ADDRESSES ===== */
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .addr-card {
+            background: #fff;
+            border-radius: 8px;
+            border: 1.5px solid #e0e0e0;
+            padding: 16px;
+            transition: all .2s;
+            position: relative;
+        }
+
+        .addr-card.default-addr {
+            border-color: #f43397;
+            background: #fff5f9;
+        }
+
+        .addr-card:hover {
+            border-color: #f43397;
+            box-shadow: 0 2px 10px rgba(244, 51, 151, .1);
+        }
+
+        .addr-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            margin-bottom: 8px;
+        }
+
+        .addr-type.home {
+            color: #1565c0;
+        }
+
+        .addr-type.work {
+            color: #e65100;
+        }
+
+        .addr-type.other {
+            color: #555;
+        }
+
+        .addr-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .addr-line {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .addr-phone {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .default-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #fce4ec;
+            color: #c2185b;
+            border: 1px solid #f48fb1;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+        }
+
+        .addr-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .addr-actions button {
+            flex: 1;
+            padding: 6px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all .2s;
+        }
+
+        .btn-edit {
+            background: #fce4ec;
+            color: #f43397;
+        }
+
+        .btn-edit:hover {
+            background: #f8bbd0;
+        }
+
+        .btn-del-addr {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .btn-del-addr:hover {
+            background: #ffcdd2;
+        }
+
+        .add-addr-card {
+            border: 2px dashed #f8bbd0;
+            background: #fff5f9;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+            cursor: pointer;
+            transition: all .2s;
+            color: #f43397;
+            gap: 8px;
+        }
+
+        .add-addr-card:hover {
+            background: #fce4ec;
+            border-color: #f43397;
+        }
+
+        .add-addr-card i {
+            font-size: 28px;
+        }
+
+        .add-addr-card span {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ===== PAYMENTS ===== */
+        .payment-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .payment-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #f0f0f0;
+        }
+
+        .saved-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .pay-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all .2s;
+            cursor: pointer;
+        }
+
+        .pay-card:hover {
+            border-color: #f43397;
+            background: #fff5f9;
+        }
+
+        .pay-card.default-pay {
+            border-color: #f43397;
+            background: #fff5f9;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .card-icon.visa {
+            background: #1a1f71;
+            color: #fff;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: -1px;
+        }
+
+        .card-icon.mc {
+            background: #eb001b;
+            color: #fff;
+            font-size: 10px;
+        }
+
+        .card-icon.upi {
+            background: #00695c;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .pay-info {
+            flex: 1;
+        }
+
+        .pay-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .pay-sub {
+            font-size: 11px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .default-tag-pay {
+            background: #fce4ec;
+            color: #c2185b;
+            border: 1px solid #f48fb1;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+        }
+
+        .upi-apps {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .upi-app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 18px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all .2s;
+            min-width: 80px;
+        }
+
+        .upi-app:hover {
+            border-color: #f43397;
+            background: #fff5f9;
+        }
+
+        .upi-app i {
+            font-size: 22px;
+        }
+
+        .upi-app span {
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .gpay-c {
+            color: #4285f4;
+        }
+
+        .phonepe-c {
+            color: #5f259f;
+        }
+
+        .paytm-c {
+            color: #00baf2;
+        }
+
+        /* ===== COUPONS ===== */
+        .coupon-card {
+            border: 2px dashed #f43397;
+            border-radius: 10px;
+            padding: 0;
+            margin-bottom: 12px;
+            overflow: hidden;
+            display: flex;
+            transition: all .2s;
+        }
+
+        .coupon-card:hover {
+            box-shadow: 0 4px 14px rgba(244, 51, 151, .15);
+        }
+
+        .coupon-left {
+            background: linear-gradient(135deg, #9c1a7f, #f43397);
+            color: #fff;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 90px;
+            position: relative;
+        }
+
+        .coupon-left::after {
+            content: '';
+            position: absolute;
+            right: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: #f5f5f5;
+            border-radius: 50%;
+        }
+
+        .coupon-pct {
+            font-size: 22px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .coupon-off {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .05em;
+            margin-top: 2px;
+        }
+
+        .coupon-right {
+            flex: 1;
+            padding: 14px 16px;
+            background: #fff;
+        }
+
+        .coupon-code {
+            font-size: 16px;
+            font-weight: 900;
+            color: #f43397;
+            letter-spacing: .1em;
+            font-family: monospace;
+        }
+
+        .coupon-desc {
+            font-size: 12px;
+            color: #555;
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        .coupon-validity {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 6px;
+        }
+
+        .coupon-copy {
+            margin-top: 8px;
+            padding: 5px 14px;
+            background: #fce4ec;
+            color: #f43397;
+            border: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .coupon-copy:hover {
+            background: #f43397;
+            color: #fff;
+        }
+
+        .coupon-used {
+            opacity: .5;
+            filter: grayscale(.8);
+        }
+
+        /* ===== NOTIFICATIONS ===== */
+        .notif-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .notif-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            transition: all .2s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .notif-item:hover {
+            background: #fff5f9;
+            border-color: #f8bbd0;
+        }
+
+        .notif-item.unread {
+            background: #fff5f9;
+            border-color: #f8bbd0;
+        }
+
+        .notif-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .ni-order {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .ni-promo {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .ni-refund {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .ni-alert {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .ni-tip {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .notif-content {
+            flex: 1;
+        }
+
+        .notif-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .notif-msg {
+            font-size: 12px;
+            color: #666;
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+
+        .notif-time {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f43397;
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+
+        .notif-filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .notif-tab {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1.5px solid #ddd;
+            background: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            color: #666;
+        }
+
+        .notif-tab:hover,
+        .notif-tab.active {
+            border-color: #f43397;
+            color: #f43397;
+        }
+
+        .notif-tab.active {
+            background: #f43397;
+            color: #fff;
+        }
+
+        /* ===== TOAST ===== */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #323232;
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity .3s;
+            pointer-events: none;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+        }
+
+        /* ===== ADDRESS MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #222;
+        }
+
+        .modal .form-group {
+            margin-bottom: 14px;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            justify-content: flex-end;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+            .account-page {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                display: none;
+            }
+
+            .stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 10px 16px;
+            }
+
+            .search-box {
+                width: auto;
+                flex: 1;
+                margin: 0 12px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .order-meta-group {
+                gap: 12px;
+            }
+
+            .prod-img {
+                width: 56px;
+                height: 56px;
+            }
+
+            .profile-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+
+        <!-- Logo -->
+        <div class="logo">
+            <h2>meesho</h2>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box" id="searchBoxWrap">
+            <i class="fa fa-search" onclick="doSearchSubmit()" style="cursor:pointer"></i>
+            <input type="text" id="mainSearch" placeholder="Try Saree, Kurti or Search by Product Code"
+                oninput="handleSearchInput(this.value)" onfocus="showSearchDrop()"
+                onkeydown="if(event.key==='Enter') doSearchSubmit()">
+            <span id="searchClearBtn" onclick="clearSearchInput()"
+                style="display:none;cursor:pointer;font-size:18px;color:#aaa;padding:0 6px">&#x2715;</span>
+            <div id="searchDropdown" class="search-dropdown"></div>
+        </div>
+
+        <!-- Right Icons -->
+        <div class="nav-icons">
+
+            <div class="icon-item">
+                <a href="becomesupplier.html" class="no-underline">
+                    <span>Become a Supplier</span>
+                </a>
+            </div>
+
+            <div class="icon-item">
+                <a href="1_investor.html" class="no-underline">
+                    <span>Investor Relations</span>
+                </a>
+            </div>
+
+            <!-- Profile Dropdown -->
+            <div class="icon-item profile-container" id="profileIconWrap">
+                <div onclick="toggleMenu()"
+                    style="display:flex;flex-direction:column;align-items:center;cursor:pointer;">
+                    <i class="fa fa-user"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="log" id="menus">
+                    <div class="log-header">
+                        <h4>Hello, User 👋</h4>
+                        <small>To access your account</small>
+                        <a href="OTP.html">
+                         <button class="log-signup-btn">Sign Up / Login</button>
+                        </a>
+                    </div>
+                    <div class="log-menu">
+                        <a href="Profile.html" onclick="navigate('profile');closeMenu()"><i class="fa fa-user"></i> My Profile</a>
+                        <a href="My_Orders.html" onclick="navigate('orders');closeMenu()"><i class="fa fa-box"></i> My Orders</a>
+                        <a href="#" onclick="navigate('wishlist');closeMenu()"><i class="fa fa-heart"></i> Wishlist</a>
+                        <a href="Saved_Addresses.html" onclick="navigate('addresses');closeMenu()"><i class="fa fa-map-marker-alt"></i>Saved Addresses</a>
+                        <a href="#" onclick="navigate('coupons');closeMenu()"><i class="fa fa-tag"></i> Coupons</a>
+                        <a href="#" onclick="navigate('notifications');closeMenu()">
+                            <i class="fa fa-bell"></i> Notifications
+                            <span class="notif-badge">2</span>
+                        </a>
+                        <a href="Delete.html" class="danger" onclick="deleteAccount()"><i class="fa fa-trash"></i>
+                            Delete Account</a>
+                        <a href="OTP.html" class="danger" onclick="doLogout()"><i class="fa fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart -->
+            <div class="icon-item" onclick="showToast('Cart is empty')">
+                <i class="fa fa-shopping-cart"></i>
+                <span>Cart</span>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="Meesho.html" onclick="navigate('orders')">Home</a><span>›</span>
+        <a href="Profile.html" onclick="navigate('profile')">Profile</a><span>›</span>
+        <span id="breadcrumbCurrent">My Orders</span>
+    </div>
+
+    <!-- MAIN -->
+    <div class="account-page">
+
+        <!-- SIDEBAR -->
+        <aside class="profile-sidebar">
+            <div class="profile-info">
+                <div class="profile-avatar">AK</div>
+                <div>
+                    <div class="profile-name">Ajith Kumar</div>
+                    <div class="profile-email">ajith@example.com</div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a onclick="navigate('profile')" id="nav-profile" href="Profile.html"><i class="fa fa-user"></i> My Profile</a></li>
+                <li><a onclick="navigate('orders')" id="nav-orders" class="active"><i class="fa fa-box"></i> MyOrders</a></li>
+                <li><a onclick="doLogout()" href="OTP.html"><i class="fa fa-sign-out-alt" ></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- RIGHT CONTENT -->
+        <section>
+
+            <!-- MY ORDERS -->
+            <div id="page-orders" class="page-section active">
+                <div class="stats-strip">
+                    <div class="stat-box">
+                        <div class="s-num">15</div>
+                        <div class="s-lbl">Total Orders</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="s-num">10</div>
+                        <div class="s-lbl">Delivered</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="s-num">3</div>
+                        <div class="s-lbl">In Transit</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="s-num">2</div>
+                        <div class="s-lbl">Cancelled</div>
+                    </div>
+                </div>
+                <div class="orders-header">
+                    <h2>📦 My Orders</h2>
+                    <p>Track, manage and return your purchases</p>
+                    <div class="order-search">
+                        <i class="fa fa-search" style="color:#aaa;font-size:13px"></i>
+                        <input type="text" placeholder="Search by order ID or product name..."
+                            oninput="searchOrders(this.value)">
+                    </div>
+                    <div class="tab-filters">
+                        <button class="tab-btn active" onclick="filterTab('all',this)">All Orders</button>
+                        <button class="tab-btn" onclick="filterTab('delivered',this)">Delivered</button>
+                        <button class="tab-btn" onclick="filterTab('shipped',this)">Shipped</button>
+                        <button class="tab-btn" onclick="filterTab('processing',this)">Processing</button>
+                        <button class="tab-btn" onclick="filterTab('cancelled',this)">Cancelled</button>
+                    </div>
+                </div>
+
+                <div id="ordersList">
+                    <!-- ORDER 1 -->
+                    <div class="order-card" data-status="delivered" data-text="msh-4421 tops tunics watch">
+                        <div class="order-topbar">
+                            <div class="order-meta-group">
+                                <div class="om-field"><label>Order ID</label><span class="order-id-val">#MSH-4421</span>
+                                </div>
+                                <div class="om-field"><label>Order Date</label><span>22 Mar 2026</span></div>
+                                <div class="om-field"><label>Payment</label><span>Cash on Delivery</span></div>
+                            </div>
+                            <span class="status-badge badge-delivered">✓ Delivered</span>
+                        </div>
+                        <div class="order-products">
+                            <div class="prod-row">
+                                <img class="prod-img"
+                                    src="https://images.meesho.com/images/products/477902180/zills_512.avif?width=360"
+                                    alt="Tops">
+                                <div class="prod-details">
+                                    <div class="prod-name">Tops &amp; Tunics – Classic Partywear</div>
+                                    <div class="prod-sub">Size: M &nbsp;·&nbsp; Color: Red &nbsp;·&nbsp; Qty: 1</div>
+                                    <div class="prod-sub" style="color:#4caf50;font-weight:600;margin-top:4px">✓
+                                        Delivered on 25 Mar 2026</div>
+                                </div>
+                                <div class="prod-price">₹212 <span class="mrp-strike">₹249</span></div>
+                            </div>
+                            <div class="prod-row">
+                                <img class="prod-img"
+                                    src="https://images.meesho.com/images/products/406478270/seovu_512.avif?width=360"
+                                    alt="Watch">
+                                <div class="prod-details">
+                                    <div class="prod-name">Voguish Women Analog Watch</div>
+                                    <div class="prod-sub">Color: Rose Gold &nbsp;·&nbsp; Qty: 1</div>
+                                    <div class="prod-sub" style="color:#4caf50;font-weight:600;margin-top:4px">✓
+                                        Delivered on 25 Mar 2026</div>
+                                </div>
+                                <div class="prod-price">₹177 <span class="mrp-strike">₹227</span></div>
+                            </div>
+                        </div>
+                        <div class="delivery-tracker">
+                            <div class="tracker-label">Order Status</div>
+                            <div class="tracker-steps">
+                                <div class="t-step">
+                                    <div class="t-dot done"><i class="fa fa-check"></i></div>
+                                    <div class="t-label done">Ordered</div>
+                                    <div class="t-line done"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot done"><i class="fa fa-check"></i></div>
+                                    <div class="t-label done">Packed</div>
+                                    <div class="t-line done"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot done"><i class="fa fa-check"></i></div>
+                                    <div class="t-label done">Shipped</div>
+                                    <div class="t-line done"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot done"><i class="fa fa-check"></i></div>
+                                    <div class="t-label done">Delivered</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">Total Paid: <strong>₹389</strong></div>
+                            <div class="order-actions">
+                                <button class="btn-action btn-outline"
+                                    onclick="showToast('Invoice downloaded!')">Invoice</button>
+                                <button class="btn-action btn-outline"
+                                    onclick="showToast('Thank you for your review!')">Rate &amp; Review</button>
+                                <button class="btn-action btn-primary" onclick="showToast('Items added to cart!')">Buy
+                                    Again</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ORDER 2 -->
+                    <div class="order-card" data-status="shipped" data-text="msh-4598 bluetooth headphones">
+                        <div class="order-topbar">
+                            <div class="order-meta-group">
+                                <div class="om-field"><label>Order ID</label><span class="order-id-val">#MSH-4598</span>
+                                </div>
+                                <div class="om-field"><label>Order Date</label><span>27 Mar 2026</span></div>
+                                <div class="om-field"><label>Expected By</label><span style="color:#1565c0">01 Apr
+                                        2026</span></div>
+                            </div>
+                            <span class="status-badge badge-shipped">🚚 Shipped</span>
+                        </div>
+                        <div class="order-products">
+                            <div class="prod-row">
+                                <img class="prod-img"
+                                    src="https://images.meesho.com/images/products/428931060/u1m0o_512.webp?width=360"
+                                    alt="Headphones">
+                                <div class="prod-details">
+                                    <div class="prod-name">Bluetooth Headphones Premium</div>
+                                    <div class="prod-sub">Color: Black &nbsp;·&nbsp; Qty: 1</div>
+                                    <div class="prod-sub" style="color:#1565c0;font-weight:600;margin-top:4px">📦 Out
+                                        for Delivery — Arriving Tomorrow</div>
+                                </div>
+                                <div class="prod-price">₹978 <span class="mrp-strike">₹1505</span></div>
+                            </div>
+                        </div>
+                        <div class="delivery-tracker">
+                            <div class="tracker-label">Order Status</div>
+                            <div class="tracker-steps">
+                                <div class="t-step">
+                                    <div class="t-dot done"><i class="fa fa-check"></i></div>
+                                    <div class="t-label done">Ordered</div>
+                                    <div class="t-line done"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot done"><i class="fa fa-check"></i></div>
+                                    <div class="t-label done">Packed</div>
+                                    <div class="t-line done"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot active"><i class="fa fa-truck"></i></div>
+                                    <div class="t-label active">Shipped</div>
+                                    <div class="t-line"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot future"><i class="fa fa-home"></i></div>
+                                    <div class="t-label future">Deliver</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">Total Paid: <strong>₹978</strong></div>
+                            <div class="order-actions">
+                                <button class="btn-action btn-outline"
+                                    onclick="showToast('Tracking details opened!')">Track Order</button>
+                                <button class="btn-action btn-danger" onclick="confirmCancel(this)">Cancel
+                                    Order</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ORDER 3 -->
+                    <div class="order-card" data-status="processing" data-text="msh-4701 men t-shirts cotton charger">
+                        <div class="order-topbar">
+                            <div class="order-meta-group">
+                                <div class="om-field"><label>Order ID</label><span class="order-id-val">#MSH-4701</span>
+                                </div>
+                                <div class="om-field"><label>Order Date</label><span>29 Mar 2026</span></div>
+                                <div class="om-field"><label>Payment</label><span>UPI Paid</span></div>
+                            </div>
+                            <span class="status-badge badge-processing">⏳ Processing</span>
+                        </div>
+                        <div class="order-products">
+                            <div class="prod-row">
+                                <img class="prod-img"
+                                    src="https://images.meesho.com/images/products/535078297/lmluv_512.avif?width=360"
+                                    alt="T-Shirt">
+                                <div class="prod-details">
+                                    <div class="prod-name">Men Cotton Blend Regular T-Shirt</div>
+                                    <div class="prod-sub">Size: L &nbsp;·&nbsp; Color: Navy Blue &nbsp;·&nbsp; Qty: 2
+                                    </div>
+                                    <div class="prod-sub" style="color:#e65100;font-weight:600;margin-top:4px">⚙️ Being
+                                        Packed — Ships by 31 Mar</div>
+                                </div>
+                                <div class="prod-price">₹370 <span class="mrp-strike">₹462</span></div>
+                            </div>
+                            <div class="prod-row">
+                                <img class="prod-img"
+                                    src="https://images.meesho.com/images/products/448801429/sqraw_512.webp?width=360"
+                                    alt="Charger">
+                                <div class="prod-details">
+                                    <div class="prod-name">Mobile Charger Fast Charging</div>
+                                    <div class="prod-sub">Type: Type-C &nbsp;·&nbsp; Qty: 1</div>
+                                    <div class="prod-sub" style="color:#e65100;font-weight:600;margin-top:4px">⚙️ Being
+                                        Packed</div>
+                                </div>
+                                <div class="prod-price">₹157 <span class="mrp-strike">₹196</span></div>
+                            </div>
+                        </div>
+                        <div class="delivery-tracker">
+                            <div class="tracker-label">Order Status</div>
+                            <div class="tracker-steps">
+                                <div class="t-step">
+                                    <div class="t-dot done"><i class="fa fa-check"></i></div>
+                                    <div class="t-label done">Ordered</div>
+                                    <div class="t-line done"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot active"><i class="fa fa-cog"></i></div>
+                                    <div class="t-label active">Processing</div>
+                                    <div class="t-line"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot future"><i class="fa fa-truck"></i></div>
+                                    <div class="t-label future">Shipped</div>
+                                    <div class="t-line"></div>
+                                </div>
+                                <div class="t-step">
+                                    <div class="t-dot future"><i class="fa fa-home"></i></div>
+                                    <div class="t-label future">Deliver</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">Total Paid: <strong>₹527</strong></div>
+                            <div class="order-actions">
+                                <button class="btn-action btn-outline"
+                                    onclick="showToast('Invoice downloaded!')">Invoice</button>
+                                <button class="btn-action btn-danger" onclick="confirmCancel(this)">Cancel
+                                    Order</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ORDER 4 -->
+                    <div class="order-card" data-status="cancelled" data-text="msh-4310 kids frocks">
+                        <div class="order-topbar">
+                            <div class="order-meta-group">
+                                <div class="om-field"><label>Order ID</label><span class="order-id-val">#MSH-4310</span>
+                                </div>
+                                <div class="om-field"><label>Order Date</label><span>10 Mar 2026</span></div>
+                                <div class="om-field"><label>Refund</label><span
+                                        style="color:#4caf50;font-weight:700">₹145 Refunded</span></div>
+                            </div>
+                            <span class="status-badge badge-cancelled">✕ Cancelled</span>
+                        </div>
+                        <div class="order-products">
+                            <div class="prod-row">
+                                <img class="prod-img"
+                                    src="https://images.meesho.com/images/products/525788116/rh6l4_512.webp?width=360"
+                                    alt="Frock" style="opacity:.6">
+                                <div class="prod-details">
+                                    <div class="prod-name" style="color:#aaa">Cotton Blend Girls Frock</div>
+                                    <div class="prod-sub">Size: 4-5Y &nbsp;·&nbsp; Qty: 1</div>
+                                    <div class="prod-sub" style="color:#c62828;font-weight:600;margin-top:4px">✕
+                                        Cancelled — Refund processed</div>
+                                </div>
+                                <div class="prod-price" style="text-decoration:line-through;color:#aaa">₹145</div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">Refund: <strong style="color:#4caf50">₹145</strong></div>
+                            <div class="order-actions">
+                                <button class="btn-action btn-outline" onclick="showToast('Order details loaded!')">View
+                                    Details</button>
+                                <button class="btn-action btn-primary" onclick="showToast('Item added to cart!')">Buy
+                                    Again</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empty-orders" id="emptyState">
+                    <i class="fa fa-box-open"></i>
+                    <h3>No orders found</h3>
+                    <p>Try a different filter or search term</p>
+                    <button class="btn-action btn-primary"
+                        onclick="filterTab('all',document.querySelector('.tab-btn'))">View All Orders</button>
+                </div>
+            </div>
+
+            <!-- MY PROFILE -->
+            <div id="page-profile" class="page-section">
+                <div class="section-card">
+                    <h2>👤 My Profile</h2>
+                    <p class="subtitle">Manage your personal information</p>
+                    <div class="avatar-section">
+                        <div class="big-avatar">AK</div>
+                        <div class="avatar-text">
+                            <h3>Arjun Kumar</h3>
+                            <p>Member since January 2023</p>
+                            <span class="badge-pill">✓ Verified Account</span>
+                        </div>
+                    </div>
+                    <div class="profile-form">
+                        <div class="form-group"><label>First Name</label><input type="text" value="Arjun"></div>
+                        <div class="form-group"><label>Last Name</label><input type="text" value="Kumar"></div>
+                        <div class="form-group"><label>Email Address</label><input type="email"
+                                value="arjun@example.com"></div>
+                        <div class="form-group"><label>Phone Number</label><input type="tel" value="+91 98765 43210">
+                        </div>
+                        <div class="form-group"><label>Date of Birth</label><input type="date" value="1995-06-15"></div>
+                        <div class="form-group"><label>Gender</label>
+                            <select>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="form-group full"><label>Bio /
+                                About</label><textarea>Loves fashion, tech gadgets and online shopping!</textarea></div>
+                    </div>
+                    <div style="margin-top:18px;display:flex;gap:10px">
+                        <button class="btn-action btn-primary" onclick="showToast('Profile updated successfully!')">Save
+                            Changes</button>
+                        <button class="btn-action btn-outline" onclick="showToast('Changes discarded')">Discard</button>
+                    </div>
+                </div>
+                <div class="section-card">
+                    <h2>🔒 Security</h2>
+                    <p class="subtitle">Manage your password and account security</p>
+                    <div class="profile-form">
+                        <div class="form-group"><label>Current Password</label><input type="password"
+                                placeholder="••••••••"></div>
+                        <div class="form-group"><label>New Password</label><input type="password"
+                                placeholder="Enter new password"></div>
+                        <div class="form-group full"><label>Confirm New Password</label><input type="password"
+                                placeholder="Confirm new password"></div>
+                    </div>
+                    <button class="btn-action btn-primary" style="margin-top:14px"
+                        onclick="showToast('Password changed successfully!')">Update Password</button>
+                </div>
+            </div>
+
+            <!-- WISHLIST -->
+            <div id="page-wishlist" class="page-section">
+                <div class="section-card">
+                    <h2>❤️ My Wishlist</h2>
+                    <p class="subtitle">6 items saved for later</p>
+                    <div class="wishlist-grid" id="wishlistGrid">
+                        <div class="wish-card">
+                            <div class="wish-img-wrap"><img class="wish-img"
+                                    src="https://images.meesho.com/images/products/477902180/zills_512.avif?width=360"
+                                    alt=""><button class="wish-remove" onclick="removeWish(this)"><i
+                                        class="fa fa-times"></i></button></div>
+                            <div class="wish-body">
+                                <div class="wish-name">Tops &amp; Tunics Partywear</div>
+                                <div class="wish-price">₹212 <span class="ws">₹249</span><span class="disc">15%
+                                        off</span></div><button class="wish-add"
+                                    onclick="showToast('Added to cart!')">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div class="wish-card">
+                            <div class="wish-img-wrap"><img class="wish-img"
+                                    src="https://images.meesho.com/images/products/406478270/seovu_512.avif?width=360"
+                                    alt=""><button class="wish-remove" onclick="removeWish(this)"><i
+                                        class="fa fa-times"></i></button></div>
+                            <div class="wish-body">
+                                <div class="wish-name">Women Analog Watch Rose Gold</div>
+                                <div class="wish-price">₹177 <span class="ws">₹227</span><span class="disc">22%
+                                        off</span></div><button class="wish-add"
+                                    onclick="showToast('Added to cart!')">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div class="wish-card">
+                            <div class="wish-img-wrap"><img class="wish-img"
+                                    src="https://images.meesho.com/images/products/583743631/0puq9_512.avif?width=360"
+                                    alt=""><button class="wish-remove" onclick="removeWish(this)"><i
+                                        class="fa fa-times"></i></button></div>
+                            <div class="wish-body">
+                                <div class="wish-name">Bluetooth Headphones Premium</div>
+                                <div class="wish-price">₹978 <span class="ws">₹1505</span><span class="disc">35%
+                                        off</span></div><button class="wish-add"
+                                    onclick="showToast('Added to cart!')">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div class="wish-card">
+                            <div class="wish-img-wrap"><img class="wish-img"
+                                    src="https://images.meesho.com/images/products/535078297/lmluv_512.avif?width=360"
+                                    alt=""><button class="wish-remove" onclick="removeWish(this)"><i
+                                        class="fa fa-times"></i></button></div>
+                            <div class="wish-body">
+                                <div class="wish-name">Men Cotton T-Shirt Navy Blue</div>
+                                <div class="wish-price">₹185 <span class="ws">₹231</span><span class="disc">20%
+                                        off</span></div><button class="wish-add"
+                                    onclick="showToast('Added to cart!')">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div class="wish-card">
+                            <div class="wish-img-wrap"><img class="wish-img"
+                                    src="https://images.meesho.com/images/products/448801429/sqraw_512.webp?width=360"
+                                    alt=""><button class="wish-remove" onclick="removeWish(this)"><i
+                                        class="fa fa-times"></i></button></div>
+                            <div class="wish-body">
+                                <div class="wish-name">Fast Charging Type-C Cable</div>
+                                <div class="wish-price">₹157 <span class="ws">₹196</span><span class="disc">20%
+                                        off</span></div><button class="wish-add"
+                                    onclick="showToast('Added to cart!')">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div class="wish-card">
+                            <div class="wish-img-wrap"><img class="wish-img"
+                                    src="https://images.meesho.com/images/products/525788116/rh6l4_512.webp?width=360"
+                                    alt=""><button class="wish-remove" onclick="removeWish(this)"><i
+                                        class="fa fa-times"></i></button></div>
+                            <div class="wish-body">
+                                <div class="wish-name">Cotton Girls Frock 4-5Y</div>
+                                <div class="wish-price">₹145 <span class="ws">₹199</span><span class="disc">27%
+                                        off</span></div><button class="wish-add"
+                                    onclick="showToast('Added to cart!')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAVED ADDRESSES -->
+            <div id="page-addresses" class="page-section">
+                <div class="section-card">
+                    <h2>📍 Saved Addresses</h2>
+                    <p class="subtitle">Manage your delivery addresses</p>
+                    <div class="address-grid" id="addressGrid">
+                        <div class="addr-card default-addr">
+                            <span class="default-tag">Default</span>
+                            <div class="addr-type home"><i class="fa fa-home"></i> Home</div>
+                            <div class="addr-name">Arjun Kumar</div>
+                            <div class="addr-line">42, Sunshine Apartments, MG Road<br>Bangalore, Karnataka – 560001
+                            </div>
+                            <div class="addr-phone"><i class="fa fa-phone" style="font-size:10px"></i> +91 98765 43210
+                            </div>
+                            <div class="addr-actions">
+                                <button class="btn-edit" onclick="openAddressModal('edit','Home')"><i
+                                        class="fa fa-edit"></i> Edit</button>
+                                <button class="btn-del-addr" onclick="showToast('Cannot delete default address')"><i
+                                        class="fa fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        <div class="addr-card">
+                            <div class="addr-type work"><i class="fa fa-briefcase"></i> Work</div>
+                            <div class="addr-name">Arjun Kumar</div>
+                            <div class="addr-line">Infosys Campus, Electronic City<br>Bangalore, Karnataka – 560100
+                            </div>
+                            <div class="addr-phone"><i class="fa fa-phone" style="font-size:10px"></i> +91 98765 43210
+                            </div>
+                            <div class="addr-actions">
+                                <button class="btn-edit" onclick="openAddressModal('edit','Work')"><i
+                                        class="fa fa-edit"></i> Edit</button>
+                                <button class="btn-del-addr" onclick="deleteAddress(this)"><i class="fa fa-trash"></i>
+                                    Delete</button>
+                            </div>
+                        </div>
+                        <div class="addr-card">
+                            <div class="addr-type other"><i class="fa fa-map-marker-alt"></i> Other</div>
+                            <div class="addr-name">Priya Kumar (Mother)</div>
+                            <div class="addr-line">15, Lake View Road, Jayanagar<br>Bangalore, Karnataka – 560041</div>
+                            <div class="addr-phone"><i class="fa fa-phone" style="font-size:10px"></i> +91 90123 45678
+                            </div>
+                            <div class="addr-actions">
+                                <button class="btn-edit" onclick="openAddressModal('edit','Other')"><i
+                                        class="fa fa-edit"></i> Edit</button>
+                                <button class="btn-del-addr" onclick="deleteAddress(this)"><i class="fa fa-trash"></i>
+                                    Delete</button>
+                            </div>
+                        </div>
+                        <div class="add-addr-card" onclick="openAddressModal('add','')">
+                            <i class="fa fa-plus-circle"></i>
+                            <span>Add New Address</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAYMENTS -->
+            <div id="page-payments" class="page-section">
+                <div class="section-card">
+                    <h2>💳 Payment Methods</h2>
+                    <p class="subtitle">Manage your saved cards and payment options</p>
+                    <div class="payment-section-title">Saved Cards</div>
+                    <div class="saved-cards">
+                        <div class="pay-card default-pay">
+                            <div class="card-icon visa">VISA</div>
+                            <div class="pay-info">
+                                <div class="pay-name">VISA •••• •••• •••• 4521</div>
+                                <div class="pay-sub">Expires 08/27 &nbsp;·&nbsp; Arjun Kumar</div>
+                            </div>
+                            <span class="default-tag-pay">Default</span>
+                        </div>
+                        <div class="pay-card">
+                            <div class="card-icon mc" style="font-size:22px">⬤<span
+                                    style="margin-left:-8px;opacity:.7">⬤</span></div>
+                            <div class="pay-info">
+                                <div class="pay-name">Mastercard •••• •••• •••• 8834</div>
+                                <div class="pay-sub">Expires 03/26 &nbsp;·&nbsp; Arjun Kumar</div>
+                            </div>
+                            <button class="btn-action btn-danger" style="font-size:11px;padding:5px 10px"
+                                onclick="showToast('Card removed')">Remove</button>
+                        </div>
+                    </div>
+                    <button class="btn-action btn-outline" onclick="showToast('Add card feature coming soon!')"><i
+                            class="fa fa-plus" style="margin-right:6px"></i>Add New Card</button>
+                    <div class="divider"></div>
+                    <div class="payment-section-title">UPI &amp; Wallets</div>
+                    <div class="saved-cards">
+                        <div class="pay-card">
+                            <div class="card-icon upi">UPI</div>
+                            <div class="pay-info">
+                                <div class="pay-name">arjun@okicici</div>
+                                <div class="pay-sub">ICICI Bank UPI</div>
+                            </div>
+                            <button class="btn-action btn-danger" style="font-size:11px;padding:5px 10px"
+                                onclick="showToast('UPI removed')">Remove</button>
+                        </div>
+                    </div>
+                    <div class="payment-section-title" style="margin-top:18px">Pay with UPI Apps</div>
+                    <div class="upi-apps">
+                        <div class="upi-app" onclick="showToast('Opening Google Pay...')"><i
+                                class="fa fa-google gpay-c"></i><span>Google Pay</span></div>
+                        <div class="upi-app" onclick="showToast('Opening PhonePe...')"><i
+                                class="fa fa-mobile-alt phonepe-c"></i><span>PhonePe</span></div>
+                        <div class="upi-app" onclick="showToast('Opening Paytm...')"><i
+                                class="fa fa-wallet paytm-c"></i><span>Paytm</span></div>
+                        <div class="upi-app" onclick="showToast('Opening net banking...')"><i class="fa fa-university"
+                                style="color:#1565c0"></i><span>Net Banking</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COUPONS -->
+            <div id="page-coupons" class="page-section">
+                <div class="section-card">
+                    <h2>🏷️ My Coupons</h2>
+                    <p class="subtitle">Your available discounts and offers</p>
+                    <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap">
+                        <div class="order-search" style="flex:1;min-width:200px;margin-top:0">
+                            <i class="fa fa-tag" style="color:#aaa;font-size:13px"></i>
+                            <input type="text" placeholder="Enter coupon code..." id="couponInput">
+                        </div>
+                        <button class="btn-action btn-primary" onclick="applyCoupon()">Apply Coupon</button>
+                    </div>
+                    <div style="font-size:13px;font-weight:700;color:#555;margin-bottom:12px">Available Coupons (4)
+                    </div>
+                    <div class="coupon-card">
+                        <div class="coupon-left">
+                            <div class="coupon-pct">20%</div>
+                            <div class="coupon-off">OFF</div>
+                        </div>
+                        <div class="coupon-right">
+                            <div class="coupon-code">MEESHO20</div>
+                            <div class="coupon-desc">Get 20% off on orders above ₹499. Valid on all categories.</div>
+                            <div class="coupon-validity">Valid till: 30 Apr 2026</div><button class="coupon-copy"
+                                onclick="copyCoupon('MEESHO20')">Copy Code</button>
+                        </div>
+                    </div>
+                    <div class="coupon-card">
+                        <div class="coupon-left">
+                            <div class="coupon-pct">₹100</div>
+                            <div class="coupon-off">OFF</div>
+                        </div>
+                        <div class="coupon-right">
+                            <div class="coupon-code">FIRST100</div>
+                            <div class="coupon-desc">Flat ₹100 off on your first order above ₹300. New users only.</div>
+                            <div class="coupon-validity">Valid till: 15 May 2026</div><button class="coupon-copy"
+                                onclick="copyCoupon('FIRST100')">Copy Code</button>
+                        </div>
+                    </div>
+                    <div class="coupon-card">
+                        <div class="coupon-left" style="background:linear-gradient(135deg,#1565c0,#0d47a1)">
+                            <div class="coupon-pct">15%</div>
+                            <div class="coupon-off">OFF</div>
+                        </div>
+                        <div class="coupon-right">
+                            <div class="coupon-code" style="color:#1565c0">FASHION15</div>
+                            <div class="coupon-desc">15% off on Women's clothing above ₹599. Max discount ₹250.</div>
+                            <div class="coupon-validity">Valid till: 31 Mar 2026</div><button class="coupon-copy"
+                                onclick="copyCoupon('FASHION15')">Copy Code</button>
+                        </div>
+                    </div>
+                    <div class="coupon-card coupon-used">
+                        <div class="coupon-left" style="background:linear-gradient(135deg,#555,#333)">
+                            <div class="coupon-pct">₹50</div>
+                            <div class="coupon-off">OFF</div>
+                        </div>
+                        <div class="coupon-right">
+                            <div class="coupon-code" style="color:#888">SAVE50</div>
+                            <div class="coupon-desc">₹50 off on orders above ₹200.</div>
+                            <div class="coupon-validity" style="color:#c62828;font-weight:600">Expired: 20 Mar 2026
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div id="page-notifications" class="page-section">
+                <div class="section-card">
+                    <h2>🔔 Notifications</h2>
+                    <p class="subtitle">Stay updated with your orders and offers</p>
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+                        <div class="notif-filters">
+                            <button class="notif-tab active" onclick="filterNotif('all',this)">All</button>
+                            <button class="notif-tab" onclick="filterNotif('order',this)">Orders</button>
+                            <button class="notif-tab" onclick="filterNotif('promo',this)">Offers</button>
+                        </div>
+                        <button class="btn-action btn-outline" style="font-size:11px;padding:5px 14px"
+                            onclick="markAllRead()">Mark all as read</button>
+                    </div>
+                    <div class="notif-list" id="notifList">
+                        <div class="notif-item unread" data-type="order">
+                            <div class="notif-icon ni-order"><i class="fa fa-truck"></i></div>
+                            <div class="notif-content">
+                                <div class="notif-title">Order Out for Delivery!</div>
+                                <div class="notif-msg">Your Bluetooth Headphones (#MSH-4598) is out for delivery.
+                                    Expected by today evening.</div>
+                                <div class="notif-time">2 hours ago</div>
+                            </div>
+                            <div class="unread-dot"></div>
+                        </div>
+                        <div class="notif-item unread" data-type="promo">
+                            <div class="notif-icon ni-promo"><i class="fa fa-tag"></i></div>
+                            <div class="notif-content">
+                                <div class="notif-title">Exclusive Offer Just for You 🎉</div>
+                                <div class="notif-msg">Use code MEESHO20 to get 20% off on your next purchase above
+                                    ₹499. Limited time!</div>
+                                <div class="notif-time">5 hours ago</div>
+                            </div>
+                            <div class="unread-dot"></div>
+                        </div>
+                        <div class="notif-item" data-type="order">
+                            <div class="notif-icon ni-refund"><i class="fa fa-rupee-sign"></i></div>
+                            <div class="notif-content">
+                                <div class="notif-title">Refund Processed ✓</div>
+                                <div class="notif-msg">₹145 refund for cancelled order #MSH-4310 has been credited to
+                                    your original payment method.</div>
+                                <div class="notif-time">2 days ago</div>
+                            </div>
+                        </div>
+                        <div class="notif-item" data-type="order">
+                            <div class="notif-icon ni-order"><i class="fa fa-check-circle"></i></div>
+                            <div class="notif-content">
+                                <div class="notif-title">Order Delivered Successfully!</div>
+                                <div class="notif-msg">Your order #MSH-4421 (Tops &amp; Tunics + Watch) has been
+                                    delivered. Rate your experience!</div>
+                                <div class="notif-time">5 days ago</div>
+                            </div>
+                        </div>
+                        <div class="notif-item" data-type="promo">
+                            <div class="notif-icon ni-tip"><i class="fa fa-star"></i></div>
+                            <div class="notif-content">
+                                <div class="notif-title">Flash Sale: Upto 70% Off!</div>
+                                <div class="notif-msg">Meesho's biggest fashion sale is live! Grab the best deals before
+                                    they run out.</div>
+                                <div class="notif-time">1 week ago</div>
+                            </div>
+                        </div>
+                        <div class="notif-item" data-type="order">
+                            <div class="notif-icon ni-alert"><i class="fa fa-exclamation-circle"></i></div>
+                            <div class="notif-content">
+                                <div class="notif-title">Order Cancelled</div>
+                                <div class="notif-msg">Order #MSH-4310 was cancelled as requested. Refund will be
+                                    initiated within 24 hours.</div>
+                                <div class="notif-time">3 weeks ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- ADDRESS MODAL -->
+    <div class="modal-overlay" id="addressModal">
+        <div class="modal">
+            <h3 id="modalTitle">Add New Address</h3>
+            <div class="form-group"><label>Full Name</label><input type="text" id="addrName"
+                    placeholder="Enter full name"></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="addrPhone" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group"><label>Address Line 1</label><input type="text" id="addrLine1"
+                    placeholder="House / Flat / Street"></div>
+            <div class="form-group"><label>City</label><input type="text" id="addrCity" placeholder="City"></div>
+            <div class="form-group"><label>State</label><input type="text" id="addrState" placeholder="State"></div>
+            <div class="form-group"><label>Pincode</label><input type="text" id="addrPin" placeholder="6-digit pincode">
+            </div>
+            <div class="form-group"><label>Address Type</label>
+                <select id="addrType">
+                    <option>Home</option>
+                    <option>Work</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="modal-btns">
+                <button class="btn-action btn-outline" onclick="closeModal()">Cancel</button>
+                <button class="btn-action btn-primary" onclick="saveAddress()">Save Address</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        /* ===== NAVIGATION ===== */
+        const pageNames = {
+            orders: 'My Orders', profile: 'My Profile', wishlist: 'Wishlist',
+            addresses: 'Saved Addresses', payments: 'Payments', coupons: 'Coupons', notifications: 'Notifications'
+        };
+        function navigate(page) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+            document.querySelectorAll('.sidebar-menu li a').forEach(a => a.classList.remove('active'));
+            const navEl = document.getElementById('nav-' + page);
+            if (navEl) navEl.classList.add('active');
+            document.getElementById('breadcrumbCurrent').textContent = pageNames[page] || page;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ===== PROFILE MENU ===== */
+        function toggleMenu() {
+            document.getElementById('menus').classList.toggle('show');
+        }
+        function closeMenu() {
+            document.getElementById('menus').classList.remove('show');
+        }
+        window.addEventListener('click', function (e) {
+            const wrap = document.getElementById('profileIconWrap');
+            if (wrap && !wrap.contains(e.target)) closeMenu();
+        });
+
+        /* ===== ORDERS ===== */
+        let currentTab = 'all', currentSearch = '';
+        function filterTab(status, btn) {
+            currentTab = status;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            applyFilters();
+        }
+        function searchOrders(q) { currentSearch = q.toLowerCase(); applyFilters(); }
+        function applyFilters() {
+            const cards = document.querySelectorAll('#ordersList .order-card');
+            let visible = 0;
+            cards.forEach(card => {
+                const statusOk = currentTab === 'all' || card.dataset.status === currentTab;
+                const searchOk = currentSearch === '' || card.dataset.text.includes(currentSearch) || card.innerText.toLowerCase().includes(currentSearch);
+                if (statusOk && searchOk) { card.style.display = ''; visible++; }
+                else card.style.display = 'none';
+            });
+            document.getElementById('emptyState').style.display = visible === 0 ? 'block' : 'none';
+        }
+        function confirmCancel(btn) {
+            if (confirm('Are you sure you want to cancel this order?')) {
+                const card = btn.closest('.order-card');
+                card.querySelector('.status-badge').className = 'status-badge badge-cancelled';
+                card.querySelector('.status-badge').textContent = '✕ Cancelled';
+                card.dataset.status = 'cancelled';
+                btn.style.display = 'none';
+                showToast('Order cancelled. Refund will be processed in 3-5 days.');
+            }
+        }
+
+        /* ===== WISHLIST ===== */
+        function removeWish(btn) {
+            const card = btn.closest('.wish-card');
+            card.style.animation = 'fadeUp .3s ease reverse';
+            setTimeout(() => {
+                card.remove();
+                const remaining = document.querySelectorAll('#wishlistGrid .wish-card').length;
+                document.querySelector('#page-wishlist .subtitle').textContent = remaining + ' items saved for later';
+            }, 280);
+            showToast('Removed from wishlist');
+        }
+
+        /* ===== ADDRESS MODAL ===== */
+        function openAddressModal(mode, type) {
+            document.getElementById('modalTitle').textContent = mode === 'add' ? 'Add New Address' : 'Edit Address';
+            if (mode === 'edit') {
+                document.getElementById('addrName').value = type === 'Other' ? 'Priya Kumar' : 'Arjun Kumar';
+                document.getElementById('addrPhone').value = '+91 98765 43210';
+                document.getElementById('addrType').value = type;
+            } else {
+                ['addrName', 'addrPhone', 'addrLine1', 'addrCity', 'addrState', 'addrPin'].forEach(id => document.getElementById(id).value = '');
+            }
+            document.getElementById('addressModal').classList.add('open');
+        }
+        function closeModal() { document.getElementById('addressModal').classList.remove('open'); }
+        function saveAddress() { closeModal(); showToast('Address saved successfully!'); }
+        function deleteAddress(btn) {
+            if (confirm('Delete this address?')) { btn.closest('.addr-card').remove(); showToast('Address deleted'); }
+        }
+        document.getElementById('addressModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+
+        /* ===== COUPONS ===== */
+        function copyCoupon(code) { navigator.clipboard?.writeText(code).catch(() => { }); showToast('Coupon code ' + code + ' copied!'); }
+        function applyCoupon() {
+            const code = document.getElementById('couponInput').value.trim().toUpperCase();
+            const valid = ['MEESHO20', 'FIRST100', 'FASHION15'];
+            if (valid.includes(code)) showToast('✓ Coupon ' + code + ' applied successfully!');
+            else if (!code) showToast('Please enter a coupon code');
+            else showToast('Invalid or expired coupon code');
+        }
+
+        /* ===== NOTIFICATIONS ===== */
+        function filterNotif(type, btn) {
+            document.querySelectorAll('.notif-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.notif-item').forEach(item => {
+                item.style.display = (type === 'all' || item.dataset.type === type) ? '' : 'none';
+            });
+        }
+        function markAllRead() {
+            document.querySelectorAll('.notif-item.unread').forEach(item => {
+                item.classList.remove('unread');
+                const dot = item.querySelector('.unread-dot');
+                if (dot) dot.remove();
+            });
+            showToast('All notifications marked as read');
+        }
+
+        /* ===== AUTH ===== */
+        function doLogout() { if (confirm('Are you sure you want to logout?')) showToast('Logged out successfully. Redirecting...'); }
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) showToast('Account deletion request submitted.');
+        }
+
+        /* ===== TOAST ===== */
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 2800);
+        }
+
+        /* ===== SEARCH ===== */
+        const suggestions = [
+            { cat: 'Women', items: ['Saree', 'Kurti', 'Lehenga', 'Tops & Tunics', 'Salwar Suit', 'Blouse'] },
+            { cat: 'Men', items: ['T-Shirt', 'Shirt', 'Jeans', 'Kurta', 'Trousers'] },
+            { cat: 'Electronics', items: ['Bluetooth Headphones', 'Phone Case', 'Charger', 'Smartwatch'] },
+            { cat: 'Kids', items: ['Frock', 'Kids T-Shirt', 'School Bag', 'Toys'] },
+        ];
+        const popular = ['Saree', 'Kurti', 'Tops', 'T-Shirt', 'Headphones', 'Charger', 'Frock'];
+
+        function handleSearchInput(val) {
+            document.getElementById('searchClearBtn').style.display = val.length > 0 ? 'inline' : 'none';
+            showSearchDrop(val);
+        }
+        function showSearchDrop(query) {
+            const drop = document.getElementById('searchDropdown');
+            const val = (query !== undefined ? query : document.getElementById('mainSearch').value || '').toLowerCase().trim();
+            drop.innerHTML = '';
+            if (!val) {
+                drop.innerHTML = '<div class="sd-section-label">Popular Searches</div><div class="sd-popular-chips">' +
+                    popular.map(s => `<span class="sd-chip" onclick="selectSuggestion('${s}')">${s}</span>`).join('') + '</div>';
+            } else {
+                const parts = [];
+                suggestions.forEach(g => {
+                    const filtered = g.items.filter(i => i.toLowerCase().includes(val));
+                    if (filtered.length) {
+                        parts.push(`<div class="sd-section-label">${g.cat}</div>`);
+                        filtered.forEach(item => {
+                            const hi = item.replace(new RegExp(`(${val})`, 'gi'), '<mark>$1</mark>');
+                            parts.push(`<div class="sd-item" onclick="selectSuggestion('${item}')"><i class="fa fa-search"></i><span class="sd-name">${hi}</span></div>`);
+                        });
+                    }
+                });
+                drop.innerHTML = parts.length ? parts.join('') :
+                    `<div class="sd-empty"><i class="fa fa-search" style="margin-right:6px"></i>No results for "<strong>${val}</strong>"</div>`;
+            }
+            drop.classList.add('visible');
+        }
+        function selectSuggestion(val) {
+            document.getElementById('mainSearch').value = val;
+            document.getElementById('searchClearBtn').style.display = 'inline';
+            document.getElementById('searchDropdown').classList.remove('visible');
+            showToast('Searching for: ' + val);
+        }
+        function clearSearchInput() {
+            document.getElementById('mainSearch').value = '';
+            document.getElementById('searchClearBtn').style.display = 'none';
+            document.getElementById('searchDropdown').classList.remove('visible');
+        }
+        function doSearchSubmit() {
+            const val = document.getElementById('mainSearch').value.trim();
+            if (val) showToast('Searching for: ' + val);
+            document.getElementById('searchDropdown').classList.remove('visible');
+        }
+        document.addEventListener('click', function (e) {
+            const wrap = document.getElementById('searchBoxWrap');
+            if (wrap && !wrap.contains(e.target)) document.getElementById('searchDropdown').classList.remove('visible');
+        });
+    </script>
+</body>
+
+</html>

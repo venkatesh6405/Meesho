@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Account</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #08071a;
+            --surface: #0e0c22;
+            --surface2: #161430;
+            --surface3: #1e1b3a;
+            --border: #2e2a52;
+            --gold: #e0c97f;
+            --gold-dim: #c9b06a;
+            --gold-soft: #e0c97f22;
+            --gold-glow: #e0c97f44;
+            --text: #f0ece0;
+            --muted: #7a7599;
+            --danger: #ff5a5a;
+            --danger-soft: #ff5a5a18;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            /* FIXED: removed overflow:hidden — was blocking scroll */
+            overflow-y: auto;
+        }
+
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-layer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 50% at 15% 90%, #e0c97f08 0%, transparent 60%), radial-gradient(ellipse 60% 60% at 85% 10%, #7060ff06 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 50% 50%, #ff5a5a04 0%, transparent 70%);
+        }
+
+        .bg-layer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 48px 48px;
+            opacity: .12;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            position: relative;
+            z-index: 1;
+            animation: riseIn .7s cubic-bezier(.22, 1, .36, 1) both;
+            overflow: hidden;
+        }
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(.97)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        .gold-bar {
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, var(--gold-dim) 20%, var(--gold) 50%, var(--gold-dim) 80%, transparent 100%);
+            background-size: 200% 100%;
+            animation: barShimmer 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes barShimmer {
+            0% {
+                background-position: 0% 0
+            }
+
+            100% {
+                background-position: 200% 0
+            }
+        }
+
+        .corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+        }
+
+        .corner-tl {
+            top: 12px;
+            left: 12px;
+            border-top: 1px solid var(--gold-dim);
+            border-left: 1px solid var(--gold-dim);
+        }
+
+        .corner-tr {
+            top: 12px;
+            right: 12px;
+            border-top: 1px solid var(--gold-dim);
+            border-right: 1px solid var(--gold-dim);
+        }
+
+        .corner-bl {
+            bottom: 12px;
+            left: 12px;
+            border-bottom: 1px solid var(--gold-dim);
+            border-left: 1px solid var(--gold-dim);
+        }
+
+        .corner-br {
+            bottom: 12px;
+            right: 12px;
+            border-bottom: 1px solid var(--gold-dim);
+            border-right: 1px solid var(--gold-dim);
+        }
+
+        .card-inner {
+            padding: 2.75rem 3rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            font-family: 'DM Mono', monospace;
+            font-size: .6rem;
+            letter-spacing: .2em;
+            color: var(--gold);
+            border: 1px solid var(--gold-soft);
+            padding: .3rem .8rem;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .badge::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .heading-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: .5rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -.01em;
+            color: var(--text);
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .trash-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            background: var(--danger-soft);
+            border: 1px solid #ff5a5a33;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--danger);
+        }
+
+        .trash-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .gold-rule {
+            width: 48px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin: 1.25rem 0;
+        }
+
+        .subtitle {
+            font-family: 'DM Mono', monospace;
+            font-size: .72rem;
+            color: var(--muted);
+            letter-spacing: .04em;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .warning-panel {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-left: 2px solid var(--gold-dim);
+            border-radius: 4px;
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .warning-panel-label {
+            font-family: 'DM Mono', monospace;
+            font-size: .6rem;
+            letter-spacing: .18em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: .75rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .warning-panel-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold-soft), transparent);
+        }
+
+        .warning-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+
+        .warning-list li {
+            font-family: 'DM Mono', monospace;
+            font-size: .72rem;
+            color: #9a9080;
+            display: flex;
+            gap: .75rem;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        .warning-list li .li-mark {
+            color: var(--gold-dim);
+            font-size: .65rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .field {
+            margin-bottom: 1.4rem;
+        }
+
+        .field-label {
+            font-family: 'DM Mono', monospace;
+            font-size: .62rem;
+            letter-spacing: .16em;
+            color: var(--gold-dim);
+            text-transform: uppercase;
+            margin-bottom: .55rem;
+            display: block;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: .8rem 1rem;
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-size: .82rem;
+            outline: none;
+            transition: border-color .25s, box-shadow .25s, background .25s;
+            letter-spacing: .02em;
+        }
+
+        input::placeholder {
+            color: #3d3a5e;
+        }
+
+        input:focus {
+            border-color: var(--gold-dim);
+            background: var(--surface3);
+            box-shadow: 0 0 0 3px var(--gold-soft);
+        }
+
+        input.err {
+            border-color: var(--danger);
+            animation: shake .35s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+
+            20% {
+                transform: translateX(-5px)
+            }
+
+            40% {
+                transform: translateX(5px)
+            }
+
+            60% {
+                transform: translateX(-3px)
+            }
+
+            80% {
+                transform: translateX(3px)
+            }
+        }
+
+        .field-err {
+            font-family: 'DM Mono', monospace;
+            font-size: .64rem;
+            color: var(--danger);
+            margin-top: .4rem;
+            display: none;
+        }
+
+        .field-err.show {
+            display: block;
+        }
+
+        .phrase-chip {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: .72rem;
+            letter-spacing: .1em;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px dashed var(--gold-glow);
+            border-radius: 3px;
+            padding: .35rem .75rem;
+            margin-bottom: .6rem;
+            user-select: all;
+            cursor: text;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: .85rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+        }
+
+        .check-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--gold);
+            margin-top: 3px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .check-row span {
+            font-family: 'DM Mono', monospace;
+            font-size: .7rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin-bottom: 1.75rem;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: .75rem;
+        }
+
+        .btn {
+            padding: .9rem 1.5rem;
+            border-radius: 3px;
+            font-family: 'DM Mono', monospace;
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            transition: all .25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cancel {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--gold-dim);
+            color: var(--gold);
+        }
+
+        .btn-delete {
+            flex: 1;
+            background: transparent;
+            border: 1px solid var(--gold-dim);
+            color: var(--gold);
+            box-shadow: inset 0 0 0 0 var(--gold-soft);
+            transition: all .3s;
+        }
+
+        .btn-delete::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-soft), transparent);
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .btn-delete:hover:not(:disabled)::before {
+            opacity: 1;
+        }
+
+        .btn-delete:hover:not(:disabled) {
+            box-shadow: 0 0 24px var(--gold-soft), inset 0 0 0 1px var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-delete:disabled {
+            opacity: .3;
+            cursor: not-allowed;
+            border-color: var(--border);
+            color: var(--muted);
+        }
+
+        .btn-delete:active:not(:disabled) {
+            transform: scale(.98);
+        }
+
+        .spinner {
+            display: none;
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid var(--gold-soft);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin .65s linear infinite;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg)
+            }
+        }
+
+        .btn-delete.loading .btn-label {
+            opacity: 0;
+        }
+
+        .btn-delete.loading .spinner {
+            display: block;
+        }
+
+        .success-overlay {
+            position: absolute;
+            inset: 0;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s ease;
+            padding: 3rem;
+            text-align: center;
+            z-index: 20;
+        }
+
+        .success-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .success-emblem {
+            width: 72px;
+            height: 72px;
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-glow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: popIn .5s cubic-bezier(.22, 1, .36, 1) .3s both;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(.4);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .success-emblem svg {
+            width: 30px;
+            height: 30px;
+            color: var(--gold);
+        }
+
+        .success-overlay h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--text);
+        }
+
+        .success-overlay h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .success-overlay p {
+            font-family: 'DM Mono', monospace;
+            font-size: .72rem;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .success-rule {
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+        }
+
+        .countdown-txt {
+            font-family: 'DM Mono', monospace;
+            font-size: .65rem;
+            color: #4a4770;
+            letter-spacing: .08em;
+        }
+
+        .countdown-txt strong {
+            color: var(--gold-dim);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-layer"></div>
+    <div class="card">
+        <div class="gold-bar"></div>
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        <div class="card-inner">
+            <div class="badge">Irreversible Action</div>
+            <div class="heading-row">
+                <h1>Delete<br /><em>Account</em></h1>
+                <div class="trash-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4h6v3M3 7h18" />
+                    </svg>
+                </div>
+            </div>
+            <div class="gold-rule"></div>
+            <p class="subtitle">Once initiated, this process cannot be reversed.<br />Your presence here will be
+                permanently erased.</p>
+            <div class="warning-panel">
+                <div class="warning-panel-label">What will be lost</div>
+                <ul class="warning-list">
+                    <li><span class="li-mark">◆</span> Your profile, preferences and personal data</li>
+                    <li><span class="li-mark">◆</span> All connected integrations and services</li>
+                    <li><span class="li-mark">◆</span> Active subscriptions will be cancelled immediately</li>
+                    <li><span class="li-mark">◆</span> This account cannot be recovered under any circumstance</li>
+                </ul>
+            </div>
+            <div id="mainForm">
+                <div class="field">
+                    <label class="field-label">Confirm Your Email</label>
+                    <input type="email" id="emailInput" placeholder="your@email.com" autocomplete="off" />
+                    <div class="field-err" id="emailErr">Enter a valid email address.</div>
+                </div>
+                <div class="field">
+                    <label class="field-label">Current Password</label>
+                    <input type="password" id="passwordInput" placeholder="••••••••••••" />
+                    <div class="field-err" id="passwordErr">Password must be at least 6 characters.</div>
+                </div>
+                <div class="field">
+                    <label class="field-label">Type to confirm</label>
+                    <div class="phrase-chip">DELETE MY ACCOUNT</div>
+                    <input type="text" id="phraseInput" placeholder='Type "DELETE MY ACCOUNT"' autocomplete="off" />
+                    <div class="field-err" id="phraseErr">The phrase does not match. Please type exactly.</div>
+                </div>
+                <label class="check-row">
+                    <input type="checkbox" id="agreeCheck" />
+                    <span>I understand this action is permanent and irreversible. All data associated with this account
+                        will be erased forever.</span>
+                </label>
+                <div class="divider"></div>
+                <div class="btn-row">
+                    <button class="btn btn-cancel" id="cancelBtn">Cancel</button>
+                    <button class="btn btn-delete" id="deleteBtn" disabled>
+                        <span class="btn-label">Confirm Deletion</span>
+                        <div class="spinner"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="success-overlay" id="successOverlay">
+            <div class="success-emblem">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <div class="success-rule"></div>
+            <h2>Account<br /><em>Deleted</em></h2>
+            <p>Your account has been permanently removed. All data, preferences and connections have been erased.</p>
+            <p class="countdown-txt">Redirecting in <strong id="countNum">5</strong>s</p>
+        </div>
+    </div>
+    <script>
+        const PHRASE = 'DELETE MY ACCOUNT';
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const phraseInput = document.getElementById('phraseInput');
+        const agreeCheck = document.getElementById('agreeCheck');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+        function updateBtn() { deleteBtn.disabled = !(isValidEmail(emailInput.value) && passwordInput.value.length >= 6 && phraseInput.value.trim().toUpperCase() === PHRASE && agreeCheck.checked); }
+        [emailInput, passwordInput, phraseInput, agreeCheck].forEach(el => { el.addEventListener('input', updateBtn); el.addEventListener('change', updateBtn); });
+        function showErr(input, errId, msg) { input.classList.add('err'); const el = document.getElementById(errId); if (msg) el.textContent = msg; el.classList.add('show'); setTimeout(() => input.classList.remove('err'), 400); }
+        function clearErr(input, errId) { input.classList.remove('err'); document.getElementById(errId).classList.remove('show'); }
+        function validate() { let ok = true; if (!isValidEmail(emailInput.value)) { showErr(emailInput, 'emailErr', 'Enter a valid email address.'); ok = false; } else clearErr(emailInput, 'emailErr'); if (passwordInput.value.length < 6) { showErr(passwordInput, 'passwordErr', 'Password must be at least 6 characters.'); ok = false; } else clearErr(passwordInput, 'passwordErr'); if (phraseInput.value.trim().toUpperCase() !== PHRASE) { showErr(phraseInput, 'phraseErr', 'The phrase does not match. Please type exactly.'); ok = false; } else clearErr(phraseInput, 'phraseErr'); return ok; }
+        deleteBtn.addEventListener('click', () => { if (!validate()) return; deleteBtn.classList.add('loading'); deleteBtn.disabled = true; setTimeout(() => { deleteBtn.classList.remove('loading'); document.getElementById('successOverlay').classList.add('show'); startCountdown(); }, 2400); });
+        cancelBtn.addEventListener('click', () => { const card = document.querySelector('.card'); card.style.transform = 'scale(0.988)'; setTimeout(() => card.style.transform = '', 180); emailInput.value = ''; passwordInput.value = ''; phraseInput.value = ''; agreeCheck.checked = false; deleteBtn.disabled = true;['emailErr', 'passwordErr', 'phraseErr'].forEach(id => document.getElementById(id).classList.remove('show')); });
+        function startCountdown() { let n = 5; const el = document.getElementById('countNum'); const t = setInterval(() => { el.textContent = --n; if (n <= 0) { clearInterval(t); window.location.reload(); } }, 1000); }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Investor Relations - Meesho</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #fff;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: #F7F7F7;
+            border-bottom: 1px solid #E7E7E7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 80px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brand-icon img {
+            height: 56px;
+            width: 56px;
+        }
+
+        .brand-label {
+            font-size: 18px;
+            font-weight: 500;
+            color: #111;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #111;
+            font-size: 18px;
+            font-weight: 400;
+            padding: 8px 16px;
+            border-radius: 16px;
+            transition: background 0.2s;
+        }
+
+        .nav-links a.active {
+            background: #FFBA4C;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover:not(.active) {
+            background: #eeeeee;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            border: none;
+            background: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: #F7F7F7;
+            border-bottom: 1px solid #E7E7E7;
+            padding: 12px 20px 16px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: #444;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu a.active {
+            color: #e91e8c;
+            font-weight: 700;
+        }
+
+        /* ── HERO ──
+           FIX: Use <img> for the hero image (proper object-fit support).
+           The content overlays on top via absolute positioning.
+        */
+        .hero {
+            position: relative;
+            width: 100%;
+            color: #f7f7f7;
+        }
+
+        .hero-img {
+            /* FIX: actual <img> tag — width/height/object-fit work correctly */
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(1rem, 4vw, 4rem);
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(1rem, 5vw, 4.675rem);
+            font-weight: 600;
+            line-height: 1.1;
+            max-width: 78rem;
+            color: #fff;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 50rem;
+            line-height: 1.6;
+        }
+
+        /* ── TILES ── */
+        .section-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tile-card {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            background: #F7F7F7;
+            padding: 4rem;
+            gap: 4rem;
+        }
+
+        /* FIX: tile-image uses border-radius + overflow:hidden.
+           The img inside fills it fully via width:100% height:auto. */
+        .tile-image {
+            flex-shrink: 0;
+            width: 420px;
+            border-radius: 2.5rem;
+            overflow: hidden;
+        }
+
+        /* FIX: image fills container correctly — no wrapper div needed */
+        .tile-image img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .tile-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .tile-text h2 {
+            font-size: 2.8125rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #111;
+        }
+
+        .tile-text p {
+            font-size: 1.25rem;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        /* ── THUMBNAILS ──
+           FIX: thumbnail images are the base element (no hidden behind spacer div).
+           Overlay + play btn + caption sit on top via absolute positioning.
+        */
+        .thumb-row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            gap: 2rem;
+            background: #fff;
+        }
+
+        .thumb-row.single {
+            justify-content: center;
+        }
+
+        .thumb-row.single .thumb-item {
+            max-width: 50%;
+        }
+
+        .thumb-item {
+            flex: 1;
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* FIX: the thumbnail image is the layout base — natural height, no hidden spacer */
+        .thumb-item>img.thumb-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 55%);
+        }
+
+        .play-btn {
+            position: absolute;
+            left: 2rem;
+            bottom: 8rem;
+            width: 6rem;
+            height: 6rem;
+            background: rgba(255, 255, 255, 0.22);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            transform: scale(0.9);
+        }
+
+        .thumb-item:hover .play-btn {
+            background: rgba(255, 255, 255, 0.38);
+            transform: scale(1);
+        }
+
+        .play-btn svg {
+            width: 2rem;
+            height: 2rem;
+            fill: #fff;
+            margin-left: 4px;
+        }
+
+        .thumb-caption {
+            position: absolute;
+            left: 2rem;
+            right: 2rem;
+            bottom: 2rem;
+            font-size: 1.825rem;
+            font-weight: 500;
+            color: #fff;
+            line-height: 1.1;
+            width: 90%;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #1C1C1C;
+            color: #fff;
+            padding: 2.5rem 40px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo-icon img {
+            height: 8rem;
+            width: 8rem;
+            margin: -1.875rem;
+        }
+
+        .footer-copy {
+            font-size: 14px;
+            color: #fff;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #FFBA4C;
+        }
+
+        .footer-social {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .social-icon img {
+            width: 32px;
+            height: 32px;
+            filter: brightness(10);
+        }
+
+        .footer-apps {
+            display: flex;
+            flex-direction: row;
+            gap: 16px;
+        }
+
+        .app-badge img {
+            height: 37px;
+            width: auto;
+        }
+
+        /* ── MEDIA QUERIES ── */
+        @media (max-width: 1100px) {
+            .tile-card {
+                padding: 3rem;
+                gap: 3rem;
+            }
+
+            .tile-image {
+                width: 280px;
+            }
+
+            .thumb-row {
+                padding: 2.5rem 3rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                padding: 0 24px;
+                height: 70px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .tile-card {
+                flex-direction: column;
+                padding: 2.5rem;
+                gap: 2rem;
+            }
+
+            .tile-image {
+                width: 100%;
+            }
+
+            .tile-text h2 {
+                font-size: 2rem;
+            }
+
+            .thumb-row {
+                flex-direction: column;
+                padding: 2rem 2.5rem;
+                gap: 1.5rem;
+            }
+
+            .thumb-row.single .thumb-item {
+                max-width: 100%;
+            }
+
+            .play-btn {
+                width: 4rem;
+                height: 4rem;
+                bottom: 6rem;
+            }
+
+            .thumb-caption {
+                font-size: 1.2rem;
+                bottom: 1.2rem;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 28px;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .hero-content {
+                padding: 1rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .tile-card {
+                padding: 1.5rem;
+                gap: 1.5rem;
+            }
+
+            .thumb-row {
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+
+            .play-btn {
+                width: 3rem;
+                height: 3rem;
+                bottom: 4rem;
+                left: 1rem;
+            }
+
+            .thumb-caption {
+                font-size: 1rem;
+                bottom: 0.8rem;
+                left: 1rem;
+                right: 1rem;
+            }
+
+            footer {
+                padding: 28px 20px;
+            }
+
+            .footer-apps {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero-content h1 {
+                font-size: 1.4rem;
+            }
+
+            .tile-text h2 {
+                font-size: 1.4rem;
+            }
+
+            .tile-text p {
+                font-size: 0.9rem;
+            }
+
+            .navbar {
+                height: 60px;
+            }
+
+            .brand-label {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <a class="navbar-brand" href="#">
+                <!-- FIX: use actual Meesho SVG logo -->
+                <div class="brand-icon">
+                    <img src="https://investor.meesho.com/investor-web/_next/static/media/header-logo.e8180dcf.svg"
+                        alt="Meesho logo">
+                </div>
+                <span class="brand-label">Investor Relations</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Financials</a></li>
+                    <li><a href="#">Governance</a></li>
+                    <li><a href="#">Announcements</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">IPO Disclosures</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="#" class="active">Home</a>
+            <a href="#">Financials</a>
+            <a href="#">Governance</a>
+            <a href="#">Announcements</a>
+            <a href="#">Resources</a>
+            <a href="#">IPO Disclosures</a>
+        </nav>
+    </header>
+
+    <!-- HERO
+         FIX 1: Use real <img> tag instead of background-image on a div.
+         object-fit, width, height all work properly on <img>.
+         FIX 2: .hero has position:relative so the absolute overlay text works.
+    -->
+    <section class="hero">
+        <img class="hero-img" src="https://investor.meesho.com/investor-web/_next/images/home_header.png"
+            alt="Meesho hero banner">
+        <div class="hero-content">
+            <h1>Meesho is democratising internet commerce for everyone</h1>
+            <p>For nearly a decade, Meesho has built innovative technology to create an accessible and affordable
+                <span style="white-space:nowrap">e-commerce</span> ecosystem for a billion Indians
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 1 -->
+    <div class="section-block">
+        <div class="tile-card">
+            <!-- FIX 3: Removed .img-placeholder wrapper div.
+                 Image sits directly in .tile-image with width:100% height:auto.
+                 border-radius + overflow:hidden on .tile-image handles clipping. -->
+            <div class="tile-image">
+                <img src="https://investor.meesho.com/investor-web/_next/images/home_tile_1_main.png"
+                    alt="Making e-commerce affordable">
+            </div>
+            <div class="tile-text">
+                <h2>Making e-commerce affordable and accessible</h2>
+                <p>Meesho is a multi-sided technology platform driving e-commerce in India by connecting consumers,
+                    sellers, logistics partners, and content creators. Through a low-cost, discovery-led model, we
+                    enable affordable and accessible shopping for diverse consumer segments across the country.</p>
+            </div>
+        </div>
+        <div class="thumb-row">
+            <!-- FIX 4: Thumbnail image is now the layout base (no hidden spacer div).
+                 Overlay, play button, and caption layer on top via absolute positioning. -->
+            <div class="thumb-item">
+                <img class="thumb-img"
+                    src="https://investor.meesho.com/investor-web/_next/images/home_tile_1_thumbnail_1.png"
+                    alt="Sanju Sharma story">
+                <div class="thumb-overlay"></div>
+                <div class="play-btn"><svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg></div>
+                <div class="thumb-caption">Watch how Sanju Sharma shops smarter, right from home.</div>
+            </div>
+            <div class="thumb-item">
+                <img class="thumb-img"
+                    src="https://investor.meesho.com/investor-web/_next/images/home_tile_1_thumbnail_2.png"
+                    alt="Yashwanth story">
+                <div class="thumb-overlay"></div>
+                <div class="play-btn"><svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg></div>
+                <div class="thumb-caption">Watch how Yashwanth chases style on a student budget.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section-block">
+        <div class="tile-card">
+            <div class="tile-image">
+                <!-- FIX 5: Removed leading tab/whitespace from src URL -->
+                <img src="https://investor.meesho.com/investor-web/_next/images/home_tile_2_main.png"
+                    alt="Digitizing Indian businesses">
+            </div>
+            <div class="tile-text">
+                <h2>Digitizing Indian businesses</h2>
+                <p>Our tech-first approach equips these businesses with the tools to succeed online, complemented by
+                    industry-first initiatives like 0% seller commission. Today, lakhs of sellers leverage Meesho's vast
+                    customer base, advanced tech, and low-cost, pan-India shipping to grow their businesses.</p>
+            </div>
+        </div>
+        <div class="thumb-row">
+            <div class="thumb-item">
+                <img class="thumb-img"
+                    src="https://investor.meesho.com/investor-web/_next/images/home_tile_2_thumbnail_1.png"
+                    alt="Vatsal story">
+                <div class="thumb-overlay"></div>
+                <div class="play-btn"><svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg></div>
+                <div class="thumb-caption">Watch how Vatsal transformed everyday products with Uniclan Healthcare.</div>
+            </div>
+            <div class="thumb-item">
+                <img class="thumb-img"
+                    src="https://investor.meesho.com/investor-web/_next/images/home_tile_2_thumbnail_2.png"
+                    alt="Kavin story">
+                <div class="thumb-overlay"></div>
+                <div class="play-btn"><svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg></div>
+                <div class="thumb-caption">Watch how Kavin scaled BodyGlove through e-commerce.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section-block">
+        <div class="tile-card">
+            <div class="tile-image">
+                <img src="https://investor.meesho.com/investor-web/_next/images/home_tile_3_main.png"
+                    alt="Low cost delivery network">
+            </div>
+            <div class="tile-text">
+                <h2>Building a low cost delivery network</h2>
+                <p>Valmo operates through Meesho's technology infrastructure and a network of logistics partners to
+                    support order fulfillment across the country, with a continued emphasis on reliability and
+                    cost-effectiveness.</p>
+            </div>
+        </div>
+        <div class="thumb-row single">
+            <div class="thumb-item">
+                <img class="thumb-img"
+                    src="https://investor.meesho.com/investor-web/_next/images/home_tile_3_thumbnail_2.png"
+                    alt="Rupesh story">
+                <div class="thumb-overlay"></div>
+                <div class="play-btn"><svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg></div>
+                <div class="thumb-caption">Watch how Rupesh used smart tech to handle ~1.5L daily orders.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="section-block">
+        <div class="tile-card">
+            <div class="tile-image">
+                <!-- FIX 6: Removed invalid style="background:linear-gradient;" (missing params) -->
+                <img src="https://investor.meesho.com/investor-web/_next/images/home_tile_4_main.png"
+                    alt="Content Commerce">
+            </div>
+            <div class="tile-text">
+                <h2>Content Commerce</h2>
+                <p>Enabling content-led product discovery by connecting creators, sellers, and consumers on a single
+                    platform.</p>
+            </div>
+        </div>
+        <div class="thumb-row">
+            <div class="thumb-item">
+                <img class="thumb-img"
+                    src="https://investor.meesho.com/investor-web/_next/images/home_tile_4_thumbnail_1.png"
+                    alt="Ramyaa story">
+                <div class="thumb-overlay"></div>
+                <div class="play-btn"><svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg></div>
+                <div class="thumb-caption">Ramyaa turned a curious experiment into a thriving content career.</div>
+            </div>
+            <div class="thumb-item">
+                <img class="thumb-img"
+                    src="https://investor.meesho.com/investor-web/_next/images/home_tile_4_thumbnail_2.png"
+                    alt="Raksha story">
+                <div class="thumb-overlay"></div>
+                <div class="play-btn"><svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg></div>
+                <div class="thumb-caption">Watch how Raksha went from a small-town start to millions of followers
+                    online.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo-icon">
+                    <img src="https://investor.meesho.com/investor-web/_next/static/media/footer-logo.2c3a702b.svg"
+                        alt="Meesho footer logo">
+                </div>
+                <div class="footer-copy">© 2025 Copyright Meesho<br>All Rights Reserved</div>
+            </div>
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#">Financials</a>
+                <a href="#">Governance</a>
+                <a href="#">Announcements</a>
+                <a href="#">Resources</a>
+                <a href="#">IPO Disclosures</a>
+            </div>
+            <div class="footer-social">
+                <a class="social-icon" href="https://www.linkedin.com/company/meesho/posts/?feedView=all"
+                    target="_blank">
+                    <img src="https://investor.meesho.com/investor-web/_next/static/media/linked-in.10a830e2.svg"
+                        alt="LinkedIn">
+                </a>
+                <a class="social-icon" href="https://www.instagram.com/meeshoapp/?hl=en" target="_blank">
+                    <img src="https://investor.meesho.com/investor-web/_next/static/media/instagram.cc3ff0d3.svg"
+                        alt="Instagram">
+                </a>
+                <a class="social-icon" href="https://x.com/Meesho_Official" target="_blank">
+                    <img src="https://investor.meesho.com/investor-web/_next/static/media/x.9af96811.svg" alt="X">
+                </a>
+            </div>
+            <div class="footer-apps">
+                <a href="https://app.meesho.com/2yoV?pid=investor_web&c=pow&af_dp=supply%3A%2F%2Fopen&af_web_dp=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.meesho.supply"
+                    target="_blank">
+                    <img src="https://investor.meesho.com/investor-web/_next/static/media/google-play.c939a775.svg"
+                        alt="Google Play">
+                </a>
+                <a href="https://apps.apple.com/us/app/meesho/id1457958492" target="_blank">
+                    <img src="https://investor.meesho.com/investor-web/_next/static/media/app-store.2313ecf3.svg"
+                        alt="App Store">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(l => {
+            l.addEventListener('click', e => {
+                document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(x => x.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                // close mobile menu on nav click
+                document.getElementById('mobileMenu').classList.remove('open');
+            });
+        });
+
+        document.querySelectorAll('.thumb-item').forEach(i => {
+            i.addEventListener('click', () => alert('Video player would open here.'));
+        });
+    </script>
+</body>
+
+</html>

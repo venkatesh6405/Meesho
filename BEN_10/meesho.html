@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>meesho</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="meesho.css">
+
+</head>
+
+<body>
+
+
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <h2>meesho</h2>
+    </div>
+
+    <div class="search-box" id="searchBoxWrap">
+      <i class="fa fa-search" onclick="doSearchSubmit()" style="cursor:pointer"></i>
+      <input type="text" id="mainSearch" placeholder="Try Saree, Kurti or Search by Product Code"
+        oninput="handleSearchInput(this.value)" onfocus="showSearchDrop()"
+        onkeydown="if(event.key==='Enter') doSearchSubmit()">
+      <span id="searchClearBtn" onclick="clearSearchInput()"
+        style="display:none;cursor:pointer;font-size:18px;color:#aaa;padding:0 6px">&#x2715;</span>
+      <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+
+    <div class="nav-icons">
+      <div class="icon-item">
+        <a href="becomesupplier.html" class="no-underline"><span>Become a Supplier</span></a>
+      </div>
+      <div class="icon-item">
+        <a href="1_investor.html" class="no-underline"><span>Investor Relations</span></a>
+      </div>
+      <div class="icon-item profile-container">
+        <i class="fa fa-user"></i>
+        <span onclick="toggleMenu()">Profile</span>
+        <div class="log" id="menus">
+          <h4>Hello User <br><small>To access your account</small></h4>
+          <a href="OTP.html"><button>Sign Up</button></a>
+          <a href="My_Orders.html">My Orders</a>
+          <a href="Delete.html" onclick="deleteAccount(event)">Delete Account</a>
+        </div>
+      </div>
+      <div class="icon-item" onclick="openCart()" style="cursor:pointer;position:relative;">
+        <i class="fa fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartBadge"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV DROPDOWN -->
+   <nav class="menu">
+    <div class="dropdown">
+      <button>Popular</button>
+    </div>
+    <div class="dropdown">
+      <button>Kurti, Saree & Lehenga</button>
+
+    </div>
+    <div class="dropdown">
+      <button>Women Western</button>
+
+    </div>
+    <div class="dropdown">
+      <button>Men</button>
+
+    </div>
+    <div class="dropdown">
+      <button>Kids & Toys</button>
+    </div>
+    <div class="dropdown">
+      <button>Home & Kitchen</button>
+
+    </div>
+    <div class="dropdown">
+      <button>Beauty & Health</button>
+
+    </div>
+    <div class="dropdown">
+      <button>Jewellery & Accessories</button>
+ 
+    </div>
+    <div class="dropdown">
+      <button>Electronics</button>
+
+  
+    </div>
+
+        <!-- <div class="dropdown">
+      <button>Sports & Fitness</button>
+
+    </div> -->
+
+        <!-- <div class="dropdown">
+      <button>Car & Motorbike</button>
+ 
+    </div> -->
+
+        <div class="dropdown">
+      <button>Books</button>
+    </div>
+
+    
+  </nav>
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-text">
+      <h1>Smart Shopping</h1>
+      <h1>Trusted by Millions</h1>
+      <button class="shop-btn">Shop Now</button>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="features-box">
+      <img src="https://www.meesho.com/assets/Icons/returns.svg">
+      <p>7 Days Easy Return</p>
+      <img src="https://www.meesho.com/assets/Icons/cod.svg">
+      <p>Cash on Delivery</p>
+      <img src="https://www.meesho.com/assets/Icons/lowest-price.svg">
+      <p>Lowest Prices</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY ICONS -->
+  <div class="order">
+    <div class="row">
+      <div class="col"><img src="https://images.meesho.com/images/marketing/1744634654837.webp" alt="">
+        <p class="order1">Ethnic Wear</p>
+      </div>
+      <div class="col"><img src="https://images.meesho.com/images/marketing/1744634725496.webp" alt="">
+        <p class="order1">Western Dresses</p>
+      </div>
+      <div class="col"><img src="https://images.meesho.com/images/marketing/1744634780426.webp" alt="">
+        <p class="order1">Menswear</p>
+      </div>
+      <div class="col"><img src="https://images.meesho.com/images/marketing/1744634814643.webp" alt="">
+        <p class="order1">Footwear</p>
+      </div>
+      <div class="col"><img src="https://images.meesho.com/images/marketing/1744634835018.webp" alt="">
+        <p class="order1">Home Decor</p>
+      </div>
+      <div class="col"><img src="https://images.meesho.com/images/marketing/1744634871107.webp" alt="">
+        <p class="order1">Beauty</p>
+      </div>
+      <div class="col"><img src="https://images.meesho.com/images/marketing/1744634909968.webp" alt="">
+        <p class="order1">Accessories</p>
+      </div>
+      <div class="col"><img src="https://images.meesho.com/images/marketing/1744634937295.webp" alt="">
+        <p class="order1">Grocery</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMO BANNERS -->
+  <div class="containar1">
+    <div class="col1">
+      <img src="https://images.meesho.com/images/marketing/1744722796811.webp" alt="" class="ten">
+      <img src="https://images.meesho.com/images/marketing/1744635113661.webp" alt="">
+    </div>
+    <div class="col1">
+      <img src="https://images.meesho.com/images/marketing/1744635139351.webp" alt="" class="ten1">
+      <img src="https://images.meesho.com/images/marketing/1744635189897.webp" alt="">
+    </div>
+    <a class="Gold">Shop Now</a>
+  </div>
+
+  <!-- ORIGINAL BRANDS -->
+  <div class="green">
+    <div class="Brands1">
+      <h2>
+        Original Brands
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M23.543 1.188A1.699 1.699 0 0 0 21.14.192l-4.357 2.264a1.699 1.699 0 0 1-1.566 0L10.86.192a1.699 1.699 0 0 0-2.403.996l-1.48 4.681c-.167.528-.58.941-1.108 1.108l-4.681 1.48a1.699 1.699 0 0 0-.996 2.403l2.264 4.357a1.699 1.699 0 0 1 0 1.566L.192 21.14a1.699 1.699 0 0 0 .996 2.403l4.681 1.48c.528.167.941.58 1.108 1.108l1.48 4.681a1.699 1.699 0 0 0 2.403.996l4.357-2.264a1.699 1.699 0 0 1 1.566 0l4.357 2.264c.936.486 2.085.01 2.403-.995l1.48-4.682c.167-.528.58-.941 1.108-1.108l4.681-1.48a1.699 1.699 0 0 0 .996-2.403l-2.264-4.357a1.699 1.699 0 0 1 0-1.566l2.264-4.357a1.699 1.699 0 0 0-.995-2.403l-4.682-1.48a1.699 1.699 0 0 1-1.108-1.108l-1.48-4.681Z"
+            fill="#6625FF"></path>
+        </svg>
+      </h2>
+      <a class="Brands" href="/mall/clp/2uoh">VIEW ALL</a>
+    </div>
+    <div class="brands2">
+      <div class="card-group">
+        <div class="card"><img src="https://images.meesho.com/images/marketing/1744635542873.webp"></div>
+        <div class="card"><img src="https://images.meesho.com/images/marketing/1744635521751.webp"></div>
+        <div class="card"><img src="https://images.meesho.com/images/marketing/1744635497001.webp"></div>
+        <div class="card"><img src="https://images.meesho.com/images/marketing/1744635464683.webp"></div>
+        <div class="card"><img src="https://images.meesho.com/images/marketing/1744635432891.webp"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRAND SLIDER -->
+  <div class="train-slider">
+    <div class="train-track">
+      <div class="logo-group">
+        <img src="https://images.meesho.com/images/marketing/1743159302944.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159322237.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159363205.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159377598.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159393231.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159415385.webp">
+        <img src="https://images.meesho.com/images/marketing/1744636558884.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159302944.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159322237.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159363205.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159377598.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159393231.webp">
+        <img src="https://images.meesho.com/images/marketing/1743159415385.webp">
+        <img src="https://images.meesho.com/images/marketing/1744636558884.webp">
+      </div>
+    </div>
+  </div>
+
+  <!-- TRENDS SECTION -->
+  <div class="rose">
+    <div class="rose1">
+      <div class="rose2">
+        <img src="https://images.meesho.com/images/marketing/1762433786046.webp" alt="" height="270px">
+        <p class="rose3">Trending Now</p>
+      </div>
+      <div class="rose1">
+        <div class="rose2">
+          <img src="https://images.meesho.com/images/marketing/1762433761056.webp" alt="" height="270px">
+          <p class="rose3">Budget Buys</p>
+        </div>
+      </div>
+      <div class="rose1">
+        <div class="rose2">
+          <img src="https://images.meesho.com/images/marketing/1762433804035.webp" alt="" height="270px">
+          <p class="rose3">Top Rated Picks</p>
+        </div>
+      </div>
+      <div class="rose1">
+        <div class="rose2">
+          <img src="https://images.meesho.com/images/marketing/1762433722680.webp" alt="" height="270px">
+          <p class="rose3">Daily Essentials</p>
+        </div>
+      </div>
+    </div>
+    <button class="Trends" onclick="document.getElementById('overlay').classList.remove('hidden')">Download Now</button>
+
+  </div>
+
+  <!-- ── QR POPUP OVERLAY ── -->
+  <div class="overlay hidden" id="overlay">
+    <div class="modal" id="modal">
+      <div class="popup-header">
+        <h2>Shop Now on App to get Upto 35% off on 1st Order</h2>
+        <button class="close-btn" id="close-btn">×</button>
+      </div>
+      <div class="popup-content">
+        <div class="scan-now-container">
+          <h3 class="scan-now-text">Scan Now to download App!</h3>
+        </div>
+        <div class="images-container">
+          <img class="banner-img" src="https://images.meesho.com/images/marketing/1772255884910.webp"
+            alt="MDS Sale Banner" />
+          <div class="qr-container">
+            <img class="qr-img" src="https://images.meesho.com/images/marketing/1758178080936.png" alt="QR Code" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS SECTION -->
+  <div class="products-section" id="productSection">
+
+    <!-- SIDEBAR FILTER -->
+    <div class="sidebar" id="filterSidebar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h1>FILTERS</h1>
+        <button class="clear-btn" onclick="clearFilters()">CLEAR ALL</button>
+      </div>
+
+      <h4>Category</h4>
+      <div class="filter-group">
+        <label><input type="checkbox" class="cat-filter" value="Women Top & Tunics"> Women Top &amp; Tunics</label>
+        <label><input type="checkbox" class="cat-filter" value="Analog watches"> Analog Watches</label>
+        <label><input type="checkbox" class="cat-filter" value="Men T-shirts"> Men T-Shirts</label>
+        <label><input type="checkbox" class="cat-filter" value="Men shirt"> Men Shirts</label>
+        <label><input type="checkbox" class="cat-filter" value="Bluetooth Headphones"> Bluetooth Headphones</label>
+        <label><input type="checkbox" class="cat-filter" value="Electronics"> Electronics</label>
+        <label><input type="checkbox" class="cat-filter" value="kids cloth"> Kids Cloth</label>
+        <label><input type="checkbox" class="cat-filter" value="Water bottle"> Water Bottle</label>
+        <label><input type="checkbox" class="cat-filter" value="Earrings & Studs"> Earrings &amp; Studs</label>
+        <label><input type="checkbox" class="cat-filter" value="Footwear"> Footwear</label>
+        <label><input type="checkbox" class="cat-filter" value="Sarees"> Sarees</label>
+        <label><input type="checkbox" class="cat-filter" value="Pant"> Pant</label>
+        <label><input type="checkbox" class="cat-filter" value="Toy vehicles"> Toy Vehicles</label>
+        <label><input type="checkbox" class="cat-filter" value="Remote car"> Remote Car</label>
+      </div>
+
+      <h4>Gender</h4>
+      <div class="filter-group">
+        <select id="genderFilter" onchange="applyFilters()">
+          <option value="">All</option>
+          <option>Women</option>
+          <option>Men</option>
+          <option>Unisex</option>
+        </select>
+      </div>
+
+      <h4>Price Range</h4>
+      <div class="filter-group">
+        <select id="priceFilter" onchange="applyFilters()">
+          <option value="">All Prices</option>
+          <option value="0-200">Under &#8377;200</option>
+          <option value="200-500">&#8377;200 &#8211; &#8377;500</option>
+          <option value="500-1000">&#8377;500 &#8211; &#8377;1000</option>
+        </select>
+      </div>
+
+      <h4>Rating</h4>
+      <div class="filter-group">
+        <select id="ratingFilter" onchange="applyFilters()">
+          <option value="">All Ratings</option>
+          <option value="4">4&#9733; &amp; above</option>
+          <option value="3">3&#9733; &amp; above</option>
+          <option value="2">2&#9733; &amp; above</option>
+        </select>
+      </div>
+
+      <h4>Size</h4>
+      <div class="filter-group">
+        <select id="sizeFilter" onchange="applyFilters()">
+          <option value="">All Sizes</option>
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+        </select>
+      </div>
+
+      <h4>Fabric</h4>
+      <div class="filter-group">
+        <select id="fabricFilter" onchange="applyFilters()">
+          <option value="">All Fabrics</option>
+          <option>Cotton</option>
+          <option>Silk</option>
+          <option>Polyester</option>
+          <option>Linen</option>
+        </select>
+      </div>
+
+      <h4>Occasion</h4>
+      <div class="filter-group">
+        <select id="occasionFilter" onchange="applyFilters()">
+          <option value="">All</option>
+          <option>Casual</option>
+          <option>Party</option>
+          <option>Office</option>
+        </select>
+      </div>
+
+      <h4>Discount</h4>
+      <div class="filter-group">
+        <select id="discountFilter" onchange="applyFilters()">
+          <option value="">All</option>
+          <option>10%+</option>
+          <option>20%+</option>
+          <option>30%+</option>
+          <option>50%+</option>
+        </select>
+      </div>
+
+      <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
+    </div>
+
+    <!-- PRODUCTS AREA -->
+    <div class="products-area">
+      <button class="mobile-filter-btn" onclick="document.getElementById('filterSidebar').classList.toggle('open')">
+        <i class="fa fa-filter"></i> Filters
+      </button>
+
+      <div class="top-bar">
+        <div>
+          <h2 style="margin:0;font-size:22px;font-weight:1000;color:#9F2089;">Products <span style="color:#9F2089">For
+              You</span></h2>
+          <p style="margin:5px 0 0;font-size:15px;color:#aaa" id="productCountLabel">Showing all products</p>
+        </div>
+        <select id="sortSelect" onchange="sortSelect()">
+          <option value="">Sort by: Relevance</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Rating</option>
+          <option value="discount">Discount</option>
+        </select>
+      </div>
+
+      <div class="products-container" id="productGrid">
+
+        <div class="product-card" data-category="Women Top & Tunics" data-price="248" data-rating="3.9"
+          data-discount="10">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">10% OFF</span>
+          <div class="product-image"><a href="product_1.html"><img
+                src="https://images.meesho.com/images/products/320044343/ansir_512.avif?width=360" loading="lazy"
+                alt="Tops & Tunics"></a></div>
+          <span class="cat-label">Classic Partywear Women</span>
+          <p class="productname">Tops &amp; Tunics</p>
+          <div class="price-row"><span class="amount">&#8377;248</span><span class="mrp">&#8377;276</span><span
+              class="disc-pct">10% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">12,560 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Classic Partywear Tops & Tunics',248,'https://images.meesho.com/images/products/320044343/ansir_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Analog watches" data-price="231" data-rating="3.9" data-discount="18">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">18% OFF</span>
+          <div class="product-image"><a href="product_2.html"><img
+                src="https://images.meesho.com/images/products/406416140/reeql_512.avif?width=360" loading="lazy"
+                alt="Men Analog Watch"></a></div>
+          <span class="cat-label">Analog Watches</span>
+          <p class="productname">Latest Men Analog Watches</p>
+          <div class="price-row"><span class="amount">&#8377;231</span><span class="mrp">&#8377;282</span><span
+              class="disc-pct">18% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Latest Men Analog Watches',231,'https://images.meesho.com/images/products/406416140/reeql_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Men T-shirts" data-price="185" data-rating="3.9" data-discount="20">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">20% OFF</span>
+          <div class="product-image"><a href="product_3.html"><img
+                src="https://images.meesho.com/images/products/535078297/lmluv_512.avif?width=360" loading="lazy"
+                alt="Men Tshirt"></a></div>
+          <span class="cat-label">Men T-Shirts</span>
+          <p class="productname">Men Cotton Blend Regular Tshirts</p>
+          <div class="price-row"><span class="amount">&#8377;185</span><span class="mrp">&#8377;231</span><span
+              class="disc-pct">20% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">25,655 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Men Cotton Blend Regular Tshirts',185,'https://images.meesho.com/images/products/535078297/lmluv_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Men T-shirts" data-price="265" data-rating="3.5" data-discount="15">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">15% OFF</span>
+          <div class="product-image"><a href="product_4.html"><img
+                src="https://images.meesho.com/images/products/492046459/e2b76_512.avif?width=360" loading="lazy"
+                alt="Men Tshirt"></a></div>
+          <span class="cat-label">Men T-Shirts</span>
+          <p class="productname">Men Cotton Blend Tshirts</p>
+          <div class="price-row"><span class="amount">&#8377;265</span><span class="mrp">&#8377;312</span><span
+              class="disc-pct">15% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">25,655 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Men Cotton Blend Tshirts',265,'https://images.meesho.com/images/products/492046459/e2b76_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Bluetooth Headphones" data-price="187" data-rating="3.9"
+          data-discount="25">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">25% OFF</span>
+          <div class="product-image"><a href="product_5.html"><img
+                src="https://images.meesho.com/images/products/504148993/y5tas_512.avif?width=360" loading="lazy"
+                alt="Bluetooth Headphones"></a></div>
+          <span class="cat-label">Bluetooth Headphones</span>
+          <p class="productname">Bluetooth Headphones</p>
+          <div class="price-row"><span class="amount">&#8377;187</span><span class="mrp">&#8377;249</span><span
+              class="disc-pct">25% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Bluetooth Headphones',187,'https://images.meesho.com/images/products/504148993/y5tas_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Electronics" data-price="600" data-rating="3.9" data-discount="20">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">20% OFF</span>
+          <div class="product-image"><a href="product_6.html"><img
+                src="https://images.meesho.com/images/products/20583417/hae11_512.avif?width=360" loading="lazy"
+                alt="Iron Box"></a></div>
+          <span class="cat-label">Fabulous Irons</span>
+          <p class="productname">Irons</p>
+          <div class="price-row"><span class="amount">&#8377;600</span><span class="mrp">&#8377;750</span><span
+              class="disc-pct">20% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Irons',600,'https://images.meesho.com/images/products/20583417/hae11_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Electronics" data-price="522" data-rating="3.5" data-discount="15">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">15% OFF</span>
+          <div class="product-image"><a href="product_7.html"><img
+                src="https://images.meesho.com/images/products/415284971/h99bv_512.webp?width=360" loading="lazy"
+                alt="Ring Lights"></a></div>
+          <span class="cat-label">Electronics</span>
+          <p class="productname">Ring Lights</p>
+          <div class="price-row"><span class="amount">&#8377;522</span><span class="mrp">&#8377;614</span><span
+              class="disc-pct">15% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">25,655 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Ring Lights',522,'https://images.meesho.com/images/products/415284971/h99bv_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Electronics" data-price="202" data-rating="3.5" data-discount="18">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">18% OFF</span>
+          <div class="product-image"><a href="product_8.html"><img
+                src="https://images.meesho.com/images/products/416760368/uym0r_512.webp?width=360" loading="lazy"
+                alt="Selfie Stick"></a></div>
+          <span class="cat-label">Electronics</span>
+          <p class="productname">Fancy Selfie Stick</p>
+          <div class="price-row"><span class="amount">&#8377;202</span><span class="mrp">&#8377;246</span><span
+              class="disc-pct">18% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">16,540 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Fancy Selfie Stick',202,'https://images.meesho.com/images/products/416760368/uym0r_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Water bottle" data-price="266" data-rating="4.0" data-discount="22">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">22% OFF</span>
+          <div class="product-image"><a href="product_9.html"><img
+                src="https://images.meesho.com/images/products/445388698/jfdhs_512.webp?width=360" loading="lazy"
+                alt="Water Bottle"></a></div>
+          <span class="cat-label">Water Bottle</span>
+          <p class="productname">Wonderful Water Bottles</p>
+          <div class="price-row"><span class="amount">&#8377;266</span><span class="mrp">&#8377;341</span><span
+              class="disc-pct">22% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 4.0</span><span class="rev-count">2,56,575 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Wonderful Water Bottles',266,'https://images.meesho.com/images/products/445388698/jfdhs_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Women Top & Tunics" data-price="230" data-rating="3.9"
+          data-discount="20">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">20% OFF</span>
+          <div class="product-image"><a href="product_10.html"><img
+                src="https://images.meesho.com/images/products/525019430/8uidg_512.avif?width=360" loading="lazy"
+                alt="Tops & Tunics"></a></div>
+          <span class="cat-label">Women Top &amp; Tunics</span>
+          <p class="productname">Tops &amp; Tunics</p>
+          <div class="price-row"><span class="amount">&#8377;230</span><span class="mrp">&#8377;288</span><span
+              class="disc-pct">20% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Tops & Tunics',230,'https://images.meesho.com/images/products/525019430/8uidg_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Bluetooth Headphones" data-price="240" data-rating="3.9"
+          data-discount="20">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">20% OFF</span>
+          <div class="product-image"><a href="product_11.html"><img
+                src="https://images.meesho.com/images/products/428931060/u1m0o_512.webp?width=360" loading="lazy"
+                alt="Earphones"></a></div>
+          <span class="cat-label">Bluetooth Headphones</span>
+          <p class="productname">Earphones</p>
+          <div class="price-row"><span class="amount">&#8377;240</span><span class="mrp">&#8377;260</span><span
+              class="disc-pct">20% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Earphones',240,'https://images.meesho.com/images/products/428931060/u1m0o_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Women Top & Tunics" data-price="275" data-rating="3.9"
+          data-discount="15">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">15% OFF</span>
+          <div class="product-image"><a href="product_12.html"><img
+                src="https://images.meesho.com/images/products/439916385/tfmhz_512.avif?width=360" loading="lazy"
+                alt="Tops & Tunics"></a></div>
+          <span class="cat-label">Women Top &amp; Tunics</span>
+          <p class="productname">Trendy Tops &amp; Tunics</p>
+          <div class="price-row"><span class="amount">&#8377;275</span><span class="mrp">&#8377;324</span><span
+              class="disc-pct">15% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Trendy Tops & Tunics',275,'https://images.meesho.com/images/products/439916385/tfmhz_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Men shirt" data-price="247" data-rating="3.5" data-discount="18">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">18% OFF</span>
+          <div class="product-image"><a href="product_13.html"><img
+                src="https://images.meesho.com/images/products/388205135/f0shn_512.webp?width=360" loading="lazy"
+                alt="Men Shirts"></a></div>
+          <span class="cat-label">Men Shirts</span>
+          <p class="productname">Urbane Designer Men Shirts</p>
+          <div class="price-row"><span class="amount">&#8377;247</span><span class="mrp">&#8377;301</span><span
+              class="disc-pct">18% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">6,677 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Urbane Designer Men Shirts',247,'https://images.meesho.com/images/products/388205135/f0shn_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Men shirt" data-price="280" data-rating="3.5" data-discount="22">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">22% OFF</span>
+          <div class="product-image"><a href="product_14.html"><img
+                src="https://images.meesho.com/images/products/530955217/spjcm_512.webp?width=360" loading="lazy"
+                alt="Men Shirt"></a></div>
+          <span class="cat-label">Men Shirts</span>
+          <p class="productname">Men Stylish Shirt</p>
+          <div class="price-row"><span class="amount">&#8377;280</span><span class="mrp">&#8377;359</span><span
+              class="disc-pct">22% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">1,126 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Men Stylish Shirt',280,'https://images.meesho.com/images/products/530955217/spjcm_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="kids cloth" data-price="187" data-rating="3.5" data-discount="20">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">20% OFF</span>
+          <div class="product-image"><a href="product_15.html"><img
+                src="https://images.meesho.com/images/products/396067673/dgycv_512.webp?width=360" loading="lazy"
+                alt="Kids Frocks"></a></div>
+          <span class="cat-label">Kids Cloth</span>
+          <p class="productname">Crepe A-Line Frocks &amp; Dresses</p>
+          <div class="price-row"><span class="amount">&#8377;187</span><span class="mrp">&#8377;234</span><span
+              class="disc-pct">20% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">25,786 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Crepe A-Line Frocks & Dresses',187,'https://images.meesho.com/images/products/396067673/dgycv_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Analog watches" data-price="177" data-rating="3.9" data-discount="22">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">22% OFF</span>
+          <div class="product-image"><a href="product_16.html"><img
+                src="https://images.meesho.com/images/products/406478270/seovu_512.avif?width=360" loading="lazy"
+                alt="Women Analog Watches"></a></div>
+          <span class="cat-label">Analog Watches</span>
+          <p class="productname">Voguish Women Analog Watches</p>
+          <div class="price-row"><span class="amount">&#8377;177</span><span class="mrp">&#8377;227</span><span
+              class="disc-pct">22% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Voguish Women Analog Watches',177,'https://images.meesho.com/images/products/406478270/seovu_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="kids cloth" data-price="145" data-rating="4.5" data-discount="28">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">28% OFF</span>
+          <div class="product-image"><a href="product_17.html"><img
+                src="https://images.meesho.com/images/products/525788116/rh6l4_512.webp?width=360" loading="lazy"
+                alt="Kids Frocks"></a></div>
+          <span class="cat-label">Kids Cloth</span>
+          <p class="productname">Cotton Blend Fit And Flare Girls</p>
+          <div class="price-row"><span class="amount">&#8377;145</span><span class="mrp">&#8377;201</span><span
+              class="disc-pct">28% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 4.5</span><span class="rev-count">25,655 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Cotton Blend Fit And Flare Girls',145,'https://images.meesho.com/images/products/525788116/rh6l4_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Electronics" data-price="157" data-rating="3.5" data-discount="20">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">20% OFF</span>
+          <div class="product-image"><a href="product_18.html"><img
+                src="https://images.meesho.com/images/products/448801429/sqraw_512.webp?width=360" loading="lazy"
+                alt="Mobile Charger"></a></div>
+          <span class="cat-label">Electronics</span>
+          <p class="productname">Mobile Chargers</p>
+          <div class="price-row"><span class="amount">&#8377;157</span><span class="mrp">&#8377;196</span><span
+              class="disc-pct">20% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">44,829 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Mobile Chargers',157,'https://images.meesho.com/images/products/448801429/sqraw_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Analog watches" data-price="280" data-rating="3.9" data-discount="30">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">30% OFF</span>
+          <div class="product-image"><a href="product_19.html"><img
+                src="https://images.meesho.com/images/products/10628728/0dbc9_512.webp?width=360" loading="lazy"
+                alt="Men's Watch"></a></div>
+          <span class="cat-label">Analog Watches</span>
+          <p class="productname">Analog Watches for Men</p>
+          <div class="price-row"><span class="amount">&#8377;280</span><span class="mrp">&#8377;300</span><span
+              class="disc-pct">30% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Analog Watches for Men',280,'https://images.meesho.com/images/products/10628728/0dbc9_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Men shirt" data-price="255" data-rating="3.5" data-discount="15">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">15% OFF</span>
+          <div class="product-image"><a href="product_20.html"><img
+                src="https://images.meesho.com/images/products/472379847/wjihx_512.webp?width=360" loading="lazy"
+                alt="Men Shirts"></a></div>
+          <span class="cat-label">Men Shirts</span>
+          <p class="productname">Classic Fashionista Men Shirts</p>
+          <div class="price-row"><span class="amount">&#8377;255</span><span class="mrp">&#8377;300</span><span
+              class="disc-pct">15% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">6,655 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Classic Fashionista Men Shirts',255,'https://images.meesho.com/images/products/472379847/wjihx_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Water bottle" data-price="147" data-rating="3.5" data-discount="20">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">20% OFF</span>
+          <div class="product-image"><a href="product_21.html"><img
+                src="https://images.meesho.com/images/products/546060850/vqtn3_512.webp?width=360" loading="lazy"
+                alt="Water Bottle"></a></div>
+          <span class="cat-label">Water Bottle</span>
+          <p class="productname">Pexpo Craft Pro 1000</p>
+          <div class="price-row"><span class="amount">&#8377;147</span><span class="mrp">&#8377;184</span><span
+              class="disc-pct">20% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">25,655 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Pexpo Craft Pro 1000',147,'https://images.meesho.com/images/products/546060850/vqtn3_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Women Top & Tunics" data-price="212" data-rating="3.9"
+          data-discount="15">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">15% OFF</span>
+          <div class="product-image"><a href="product_22.html"><img
+                src="https://images.meesho.com/images/products/477902180/zills_512.avif?width=360" loading="lazy"
+                alt="Tops & Tunics"></a></div>
+          <span class="cat-label">Women Top &amp; Tunics</span>
+          <p class="productname">Tops &amp; Tunics</p>
+          <div class="price-row"><span class="amount">&#8377;212</span><span class="mrp">&#8377;249</span><span
+              class="disc-pct">15% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.9</span><span class="rev-count">15,206 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Tops & Tunics',212,'https://images.meesho.com/images/products/477902180/zills_512.avif?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="Men T-shirts" data-price="190" data-rating="3.5" data-discount="20">
+          <span class="wishlist-icon" onclick="toggleWishlist(this)">&#9825;</span>
+          <span class="disc-badge">20% OFF</span>
+          <div class="product-image"><a href="product_23.html"><img
+                src="https://images.meesho.com/images/products/474542031/y0o5m_512.webp?width=360" loading="lazy"
+                alt="Men Tshirt"></a></div>
+          <span class="cat-label">Men T-Shirts</span>
+          <p class="productname">Men Cotton Regular Tshirts</p>
+          <div class="price-row"><span class="amount">&#8377;190</span><span class="mrp">&#8377;238</span><span
+              class="disc-pct">20% off</span></div>
+          <span class="free-del">&#128666; Free Delivery</span>
+          <div class="card-meta"><span class="stars">&#11088; 3.5</span><span class="rev-count">25,655 Reviews</span>
+          </div>
+          <button class="add-cart-btn"
+            onclick="addToCart(this,'Men Cotton Regular Tshirts',190,'https://images.meesho.com/images/products/474542031/y0o5m_512.webp?width=360')">Add
+            to Cart</button>
+        </div>
+
+        <div id="noResult"
+          style="display:none;text-align:center;padding:60px 20px;font-size:16px;color:#888;grid-column:1/-1;">
+          <i class="fa fa-search" style="font-size:48px;color:#ddd;display:block;margin-bottom:16px"></i>
+          <b>No products found</b>
+          <p style="font-size:13px;margin-top:6px">Try different filters or clear all</p>
+        </div>
+
+      </div><!-- end productGrid -->
+    </div><!-- end products-area -->
+  </div><!-- end products-section -->
+
+  <!-- FOOTER HTML -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Shop Non-Stop on Meesho</h3>
+        <p>Trusted by crores of Indians<br>Cash on Delivery available</p>
+        <div class="store-btns">
+          <a href="https://play.google.com/store/apps/details?id=com.meesho.supply" target="_blank" rel="noopener">
+            <img src="https://images.meesho.com/images/pow/playstore-icon-big_400.webp" alt="Google Play Store">
+          </a>
+          <a href="https://apps.apple.com/in/app/meesho-online-shopping-app/id1457958492" target="_blank"
+            rel="noopener">
+            <img src="https://images.meesho.com/images/pow/appstore-icon-big_400.webp" alt="Apple App Store">
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="https://meesho.io/jobs" target="_blank" rel="noopener">Careers</a>
+        <a href="https://supplier.meesho.com/" target="_blank" rel="noopener">Become a Supplier</a>
+        <a href="/legal/hall-of-fame" target="_blank">Hall of Fame</a>
+        <a href="/sitemap" target="_blank">Sitemap</a>
+        <a href="https://meesho.io/blog" target="_blank" rel="noopener">Meesho Tech Blog</a>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="/legal" target="_blank">Legal and Policies</a>
+        <a href="/notices_and_returns" target="_blank">Notices and Returns</a>
+        <a href="https://meesho.com/help" target="_blank" rel="noopener">Help Center</a>
+      </div>
+      <div class="footer-col">
+        <h3>Reach Out to Us</h3>
+        <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <a href="https://www.facebook.com/meeshosupply" target="_blank"><img
+              src="https://images.meesho.com/images/pow/facebook.webp" width="24" height="24" alt="facebook"></a>
+          <a href="https://www.instagram.com/meeshoapp/" target="_blank"><img
+              src="https://images.meesho.com/images/pow/instagram.webp" width="24" height="24" alt="instagram"></a>
+          <a href="https://www.youtube.com/channel/UCaGHIRKYUYlaI_ZAt2hxpjw" target="_blank"><img
+              src="https://images.meesho.com/images/pow/youtube.webp" width="24" height="24" alt="youtube"></a>
+          <a href="https://www.linkedin.com/company/meesho" target="_blank"><img
+              src="https://images.meesho.com/images/pow/linkedin.webp" width="24" height="24" alt="linkedin"></a>
+          <a href="https://twitter.com/Meesho_Official/" target="_blank"><img
+              src="https://images.meesho.com/images/pow/twitter.webp" width="24" height="24" alt="twitter"></a>
+        </div>
+        <div class="contact-block">
+          Meesho Technologies Private Limited<br>
+          CIN: U62099KA2024PTC186568<br>
+          3rd Floor, Wing-E, Helios Business Park,<br>
+          Kadubeesanahalli Village, Outer Ring Road,<br>
+          Bellandur, Bangalore, Karnataka 560103<br>
+          E-mail: <a href="mailto:query@meesho.com">query@meesho.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2015-2026 Meesho.com | Meesho Technologies Private Limited</div>
+  </footer>
+  <!-- CART MODAL -->
+  <div id="cartModal"
+    style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:99999;align-items:center;justify-content:center;">
+    <div
+      style="background:#fff;width:92%;max-width:520px;border-radius:18px;overflow:hidden;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,0.3);">
+      <div
+        style="background:linear-gradient(135deg,#9c27b0,#e91e63);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h3 style="margin:0;color:#fff;font-size:20px;">&#128717; My Cart</h3>
+          <small style="color:rgba(255,255,255,0.8);" id="cartItemCount">0 items</small>
+        </div>
+        <button onclick="closeCart()"
+          style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1;">&#215;</button>
+      </div>
+      <div id="cartModalBody" style="flex:1;overflow-y:auto;padding:0 18px;"></div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+  <script src="meesho.js"></script>
+</body>
+
+</html>

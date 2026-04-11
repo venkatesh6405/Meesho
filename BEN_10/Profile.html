@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile — meesho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --pink: #f43397;
+            --pink-deep: #c2185b;
+            --pink-light: #fce4ec;
+            --pink-pale: #fff5f9;
+            --purple: #9c1a7f;
+            --text: #1a1a2e;
+            --text-sub: #6b6b80;
+            --border: #ede8f0;
+            --bg: #f7f4f9;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 66px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(244, 51, 151, .07);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--pink);
+            letter-spacing: -1.5px;
+            cursor: pointer;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            padding: 6px 14px;
+            width: 420px;
+            position: relative;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .search-box:hover,
+        .search-box:focus-within {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(244, 51, 151, .1);
+        }
+
+        .search-box i.fa-search {
+            color: #bbb;
+            font-size: 25px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            margin-left: 10px;
+            width: 100%;
+            color: var(--text);
+            background: transparent;
+        }
+
+        .search-box input::placeholder {
+            color: #bbb;
+        }
+
+        #searchClearBtn {
+            cursor: pointer;
+            font-size: 16px;
+            color: #bbb;
+            padding: 0 4px;
+        }
+
+        .search-dropdown.visible {
+            display: block;
+        }
+
+        .sd-section-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #bbb;
+            text-transform: uppercase;
+            padding: 10px 14px 4px;
+            letter-spacing: .06em;
+        }
+
+        .sd-popular-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 4px 14px 12px;
+        }
+
+        .sd-chip {
+            background: var(--pink-light);
+            color: var(--pink-deep);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 100px;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .sd-chip:hover {
+            background: #f48fb1;
+            color: #fff;
+        }
+
+        .sd-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text);
+            border-top: 1px solid #f5f5f5;
+            transition: background .15s;
+        }
+
+        .sd-item:hover {
+            background: var(--pink-light);
+        }
+
+        .sd-item i {
+            color: #bbb;
+            font-size: 12px;
+            width: 14px;
+            text-align: center;
+        }
+
+        .sd-item mark {
+            background: #f8bbd0;
+            border-radius: 2px;
+            padding: 0 1px;
+        }
+
+        .sd-empty {
+            padding: 20px;
+            color: #bbb;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .icon-item {
+            text-align: center;
+            font-size: 15px;
+            cursor: pointer;
+            color: #555;
+            font-weight: 500;
+            transition: color .2s;
+        }
+
+        .icon-item i {
+            font-size: 17px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .icon-item:hover,
+        .icon-item:hover i {
+            color: var(--pink);
+        }
+
+        .icon-item a {
+            text-decoration: none;
+            color: inherit;
+            transition: color .2s;
+        }
+
+        .icon-item a:hover {
+            color: var(--pink);
+        }
+
+        .profile-container {
+            position: relative;
+        }
+
+        .log {
+            display: none;
+            position: absolute;
+            top: calc(100% + 14px);
+            right: 0;
+            width: 240px;
+            background: #fff;
+            box-shadow: 0 6px 28px rgba(0, 0, 0, .14);
+            border-radius: 12px;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .log-header {
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            padding: 16px 18px;
+            color: #fff;
+        }
+
+        .log-header h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .log-header small {
+            font-size: 11px;
+            opacity: .85;
+        }
+
+        .log-menu {
+            padding: 4px 0 6px;
+        }
+
+        .log-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #444;
+            padding: 10px 18px;
+            font-size: 13px;
+            border-top: 1px solid #f5f5f5;
+            transition: background .15s;
+        }
+
+        .log-menu a i {
+            color: var(--pink);
+            width: 16px;
+            text-align: center;
+            font-size: 12.5px;
+        }
+
+        .log-menu a:hover {
+            background: var(--pink-light);
+            color: var(--pink-deep);
+        }
+
+        .log-menu a.danger {
+            color: #c62828;
+        }
+
+        .log-menu a.danger i {
+            color: #c62828;
+        }
+
+        .notif-badge {
+            margin-left: auto;
+            background: var(--pink);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+        }
+
+        .show {
+            display: block;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            background: #fff;
+            padding: 10px 40px;
+            font-size: 15px;
+            color: #aaa;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .breadcrumb a {
+            color: var(--pink);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb i {
+            font-size: 9px;
+        }
+
+        /* LAYOUT */
+        .page-wrap {
+            max-width: 1120px;
+            margin: 28px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 252px 1fr;
+            gap: 22px;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: sticky;
+            top: 84px;
+            height: fit-content;
+            box-shadow: 0 3px 16px rgba(0, 0, 0, .05);
+        }
+
+        .sidebar-hero {
+            background: linear-gradient(140deg, var(--purple) 0%, var(--pink) 100%);
+            padding: 26px 20px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -30px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .09);
+        }
+
+        .sidebar-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -28px;
+            left: -18px;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .07);
+        }
+
+        .s-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .22);
+            border: 2px solid rgba(255, 255, 255, .5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 11px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .s-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .s-email {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, .75);
+            margin-top: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .s-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar-nav {
+            padding: 8px 0 12px;
+        }
+
+        .snav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 20px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all .18s;
+            border-left: 3px solid transparent;
+            text-decoration: none;
+        }
+
+        .snav-item i {
+            width: 17px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .snav-item:hover {
+            background: var(--pink-pale);
+            color: var(--pink);
+            border-left-color: var(--pink-light);
+        }
+
+        .snav-item.active {
+            background: var(--pink-light);
+            color: var(--pink);
+            font-weight: 700;
+            border-left-color: var(--pink);
+        }
+
+        .snav-item.danger {
+            color: #c62828;
+        }
+
+        .snav-item.danger:hover {
+            background: #ffebee;
+            border-left-color: #ef9a9a;
+        }
+
+        .snav-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 6px 14px;
+        }
+
+        .snav-badge {
+            margin-left: auto;
+            background: var(--pink);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+        }
+
+        /* MAIN */
+        .main-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* STATS */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .stat-pill {
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--pink);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+            animation: slideUp .4s ease both;
+        }
+
+        .stat-pill:nth-child(2) {
+            animation-delay: .06s;
+        }
+
+        .stat-pill:nth-child(3) {
+            animation-delay: .12s;
+        }
+
+        .stat-pill:nth-child(4) {
+            animation-delay: .18s;
+        }
+
+        .snum {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--pink);
+            line-height: 1;
+        }
+
+        .slbl {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CARD */
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 16px rgba(0, 0, 0, .04);
+            overflow: hidden;
+            animation: slideUp .45s ease both;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .08s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: .16s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: .22s;
+        }
+
+        .card-header {
+            padding: 22px 28px 0;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--pink);
+        }
+
+        .card-sub {
+            font-size: 12.5px;
+            color: var(--text-sub);
+            margin: 5px 0 0 46px;
+        }
+
+        .card-body {
+            padding: 22px 28px 26px;
+        }
+
+        /* AVATAR STRIP */
+        .avatar-strip {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, #fdf2ff 0%, #fff5f9 100%);
+            border: 1px solid #f0daf5;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-strip::after {
+            content: '✦';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 56px;
+            color: rgba(244, 51, 151, .05);
+            pointer-events: none;
+        }
+
+        .big-avatar {
+            width: 76px;
+            height: 76px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 8px 22px rgba(244, 51, 151, .28);
+            position: relative;
+            cursor: pointer;
+            transition: transform .2s;
+        }
+
+        .big-avatar:hover {
+            transform: scale(1.04);
+        }
+
+        .cam-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .35);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity .2s;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .big-avatar:hover .cam-overlay {
+            opacity: 1;
+        }
+
+        .av-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .av-info p {
+            font-size: 12.5px;
+            color: var(--text-sub);
+            margin-top: 4px;
+        }
+
+        .av-badges {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 9px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 20px;
+        }
+
+        .badge-green {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+        .badge-gold {
+            background: #fff8e1;
+            color: #e6a800;
+            border: 1px solid #ffe082;
+        }
+
+        .badge-blue {
+            background: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #90caf9;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text-sub);
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i.iicon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            color: #ccc;
+            pointer-events: none;
+            transition: color .2s;
+        }
+
+        .input-wrap:focus-within i.iicon {
+            color: var(--pink);
+        }
+
+        .form-group input {
+            padding: 11px 14px 11px 40px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            background: #fff;
+            width: 100%;
+        }
+
+        .form-group select,
+        .form-group textarea {
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            background: #fff;
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(244, 51, 151, .1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 82px;
+        }
+
+        /* GENDER */
+        .gender-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gender-opt {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .gender-opt input[type="radio"] {
+            display: none;
+        }
+
+        .gender-opt label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .gender-opt input:checked+label {
+            border-color: var(--pink);
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        .gender-opt label:hover {
+            border-color: #f8bbd0;
+            color: var(--pink);
+        }
+
+        /* DIVIDERS */
+        .sec-div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: #ccc;
+            margin: 6px 0 18px;
+        }
+
+        .sec-div::before,
+        .sec-div::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* BUTTONS */
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 26px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            box-shadow: 0 4px 14px rgba(244, 51, 151, .25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 51, 151, .35);
+        }
+
+        .btn-primary:active {
+            transform: none;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--pink);
+            border: 1.5px solid var(--pink);
+            border-radius: 9px;
+            padding: 11px 22px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--pink-light);
+        }
+
+        .btn-ghost {
+            background: none;
+            color: var(--text-sub);
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color .2s;
+            padding: 11px 4px;
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+        }
+
+        /* PREFERENCES */
+        .pref-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .pref-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 16px;
+            background: var(--bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .pref-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .pref-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: var(--pink);
+            flex-shrink: 0;
+        }
+
+        .pref-lbl {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .pref-sub {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: 1px;
+        }
+
+        .toggle {
+            position: relative;
+            width: 42px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            display: none;
+        }
+
+        .toggle-track {
+            position: absolute;
+            inset: 0;
+            background: #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .toggle-track::after {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform .22s;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+        }
+
+        .toggle input:checked+.toggle-track {
+            background: var(--pink);
+        }
+
+        .toggle input:checked+.toggle-track::after {
+            transform: translateX(18px);
+        }
+
+        /* SECURITY */
+        .sec-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .sec-row:last-child {
+            border-bottom: none;
+        }
+
+        .sec-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .sec-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .si-green {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .si-amber {
+            background: #fff8e1;
+            color: #e6a800;
+        }
+
+        .si-pink {
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        .si-blue {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .sec-lbl {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .sec-sub {
+            font-size: 11.5px;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        .sec-status {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .ss-ok {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .btn-sm {
+            background: none;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            padding: 6px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+
+        .btn-sm:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        /* FIX 3: btn-sm styled as link for anchor usage */
+        a.btn-sm {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        /* DANGER */
+        .danger-zone {
+            background: #fff8f8;
+            border: 1.5px solid #ffd0d0;
+            border-radius: 11px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .dz-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #c62828;
+        }
+
+        .dz-sub {
+            font-size: 12px;
+            color: #e57373;
+            margin-top: 3px;
+        }
+
+        /* FIX 1: btn-danger as proper anchor style */
+        .btn-danger {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            color: #c62828;
+            border: 1.5px solid #ef9a9a;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .btn-danger:hover {
+            background: #ffebee;
+            border-color: #c62828;
+            color: #c62828;
+        }
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(12px);
+            background: var(--text);
+            color: #fff;
+            padding: 11px 26px;
+            border-radius: 30px;
+            font-size: 13.5px;
+            font-weight: 600;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity .28s, transform .28s;
+            pointer-events: none;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .page-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pref-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 0 16px;
+            }
+
+            .search-box {
+                width: 240px;
+            }
+
+            .breadcrumb {
+                padding: 10px 16px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .stats-bar {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .avatar-strip {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .danger-zone {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px;
+                gap: 8px;
+            }
+
+            .search-box {
+                width: 100%;
+                order: 3;
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">meesho</div>
+        <div class="search-box" id="searchBoxWrap">
+            <i class="fa fa-search" onclick="doSearchSubmit()" style="cursor:pointer"></i>
+            <input type="text" id="mainSearch" placeholder="Try Saree, Kurti or Search by Product Code"
+                oninput="handleSearchInput(this.value)" onfocus="showSearchDrop()"
+                onkeydown="if(event.key==='Enter') doSearchSubmit()">
+            <span id="searchClearBtn" onclick="clearSearchInput()" style="display:none">&#x2715;</span>
+            <!-- <div id="searchDropdown" class="search-dropdown"></div> -->
+        </div>
+        <div class="nav-icons">
+            <div class="icon-item"><a href="becomesupplier.html">Become a Supplier</a></div>
+            <div class="icon-item"><a href="1_investor.html">Investor Relations</a></div>
+            <div class="icon-item profile-container" id="profileIconWrap">
+                <div onclick="toggleMenu()" style="display:flex;flex-direction:column;align-items:center;">
+                    <i class="fa fa-user"></i><span>Profile</span>
+                </div>
+                <div class="log" id="menus">
+                    <div class="log-header">
+                        <h4>Hello, Ajith 👋</h4><small>Manage your account</small>
+                    </div>
+                    <div class="log-menu">
+                        <a href=""><i class="fa fa-user"></i> My Profile</a>
+                        <a href="My_Orders.html"><i class="fa fa-box"></i> My Orders</a>
+                        <a href="#"><i class="fa fa-heart"></i> Wishlist</a>
+                        <a href="Saved_Addresses.html"><i class="fa fa-map-marker-alt"></i> Saved Addresses</a>
+                        <a href="#"><i class="fa fa-tag"></i> Coupons</a>
+                        <a href="#"><i class="fa fa-bell"></i> Notifications <span class="notif-badge">2</span></a>
+                        <a href="OTP.html" class="danger"><i class="fa fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            <div class="icon-item" onclick="showToast('🛒 Cart is empty')">
+                <i class="fa fa-shopping-cart"></i><span>Cart</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="Meesho.html">Home</a>
+        <i class="fa fa-chevron-right"></i>
+        <a href="My_Orders.html">My Orders</a>
+        <i class="fa fa-chevron-right"></i>
+        <span>My Profile</span>
+    </div>
+
+    <!-- PAGE -->
+    <div class="page-wrap">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-hero">
+                <div class="s-avatar">AK</div>
+                <div class="s-name">Ajith Kumar</div>
+                <div class="s-email">ajith@example.com</div>
+                <div class="s-badge"><i class="fa fa-check-circle"></i> Verified Account</div>
+            </div>
+            <nav class="sidebar-nav">
+                <!-- FIX: active page links to itself properly -->
+                <a class="snav-item active" href="My_Orders.html"><i class="fa fa-user"></i> My orders</a>
+
+                <div class="snav-divider"></div>
+                <!-- FIX 5: added missing icon to Logout -->
+                <a class="snav-item danger" href="OTP.html"><i class="fa fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN COL -->
+        <div class="main-col">
+
+            <!-- STATS -->
+            <div class="stats-bar">
+                <div class="stat-pill">
+                    <div class="snum">15</div>
+                    <div class="slbl">Total Orders</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="snum">10</div>
+                    <div class="slbl">Delivered</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="snum">6</div>
+                    <div class="slbl">Wishlisted</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="snum">4</div>
+                    <div class="slbl">Coupons</div>
+                </div>
+            </div>
+
+            <!-- PERSONAL INFO CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="title-icon"><i class="fa fa-user"></i></span>Personal
+                        Information</div>
+                    <div class="card-sub">Manage your name, contact details and bio</div>
+                </div>
+                <div class="card-body">
+                    <div class="avatar-strip">
+                        <div class="big-avatar" onclick="showToast('📷 Photo upload coming soon!')">
+                            AK
+                            <div class="cam-overlay"><i class="fa fa-camera"></i></div>
+                        </div>
+                        <div class="av-info">
+                            <h3>Ajith Kumar</h3>
+                            <p>Member since January 2023 &nbsp;·&nbsp; Mumbai, India</p>
+                            <div class="av-badges">
+                                <span class="badge badge-green"><i class="fa fa-check-circle"></i> Verified</span>
+                                <span class="badge badge-gold"><i class="fa fa-star"></i> Trusted Buyer</span>
+                                <span class="badge badge-blue"><i class="fa fa-shield-alt"></i> Secure</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <div class="input-wrap"><i class="iicon fa fa-user"></i><input type="text" value="Ajith"
+                                    placeholder="First name"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <div class="input-wrap"><i class="iicon fa fa-user"></i><input type="text" value="Kumar"
+                                    placeholder="Last name"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <div class="input-wrap"><i class="iicon fa fa-envelope"></i><input type="email"
+                                    value="ajith@example.com"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <div class="input-wrap"><i class="iicon fa fa-phone"></i><input type="text"
+                                    value="+91 98765 43210"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <div class="input-wrap"><i class="iicon fa fa-calendar"></i><input type="date"
+                                    value="1975-05-01"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Anniversary (Optional)</label>
+                            <div class="input-wrap"><i class="iicon fa fa-heart"></i><input type="date"
+                                    placeholder="Anniversary date"></div>
+                        </div>
+                        <div class="form-group full">
+                            <label>Gender</label>
+                            <div class="gender-row">
+                                <div class="gender-opt"><input type="radio" name="gender" id="gm" checked><label
+                                        for="gm">♂ Male</label></div>
+                                <div class="gender-opt"><input type="radio" name="gender" id="gf"><label for="gf">♀
+                                        Female</label></div>
+                                <div class="gender-opt"><input type="radio" name="gender" id="go"><label for="go">◎
+                                        Other</label></div>
+                                <div class="gender-opt"><input type="radio" name="gender" id="gn"><label for="gn">— Not
+                                        Say</label></div>
+                            </div>
+                        </div>
+                        <div class="form-group full">
+                            <label>Bio / About</label>
+                            <textarea
+                                placeholder="Tell us something about yourself…">Loves fashion, tech gadgets and online shopping!</textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="margin-top:22px">
+                        <button class="btn-primary" onclick="showToast('✓ Profile updated successfully!')">
+                            <i class="fa fa-check" style="margin-right:7px"></i>Save Changes
+                        </button>
+                        <button class="btn-outline" onclick="showToast('Changes discarded')">Discard</button>
+                        <button class="btn-ghost"><i class="fa fa-eye" style="margin-right:5px"></i>Preview
+                            Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREFERENCES CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="title-icon"><i class="fa fa-sliders-h"></i></span>Preferences
+                        &amp; Notifications</div>
+                    <div class="card-sub">Control what updates and alerts you receive</div>
+                </div>
+                <div class="card-body">
+                    <div class="pref-grid">
+                        <div class="pref-row">
+                            <div class="pref-left">
+                                <div class="pref-icon"><i class="fa fa-tag"></i></div>
+                                <div>
+                                    <div class="pref-lbl">Offers &amp; Deals</div>
+                                    <div class="pref-sub">Coupons &amp; flash sales</div>
+                                </div>
+                            </div>
+                            <label class="toggle"><input type="checkbox" checked
+                                    onchange="prefToggle(this,'Offers & Deals')">
+                                <div class="toggle-track"></div>
+                            </label>
+                        </div>
+                        <div class="pref-row">
+                            <div class="pref-left">
+                                <div class="pref-icon"><i class="fa fa-box"></i></div>
+                                <div>
+                                    <div class="pref-lbl">Order Updates</div>
+                                    <div class="pref-sub">Shipping &amp; delivery</div>
+                                </div>
+                            </div>
+                            <label class="toggle"><input type="checkbox" checked
+                                    onchange="prefToggle(this,'Order Updates')">
+                                <div class="toggle-track"></div>
+                            </label>
+                        </div>
+                        <div class="pref-row">
+                            <div class="pref-left">
+                                <div class="pref-icon"><i class="fa fa-star"></i></div>
+                                <div>
+                                    <div class="pref-lbl">New Arrivals</div>
+                                    <div class="pref-sub">Trending &amp; new items</div>
+                                </div>
+                            </div>
+                            <label class="toggle"><input type="checkbox" onchange="prefToggle(this,'New Arrivals')">
+                                <div class="toggle-track"></div>
+                            </label>
+                        </div>
+                        <div class="pref-row">
+                            <div class="pref-left">
+                                <div class="pref-icon"><i class="fa fa-comment-alt"></i></div>
+                                <div>
+                                    <div class="pref-lbl">SMS Alerts</div>
+                                    <div class="pref-sub">Text notifications</div>
+                                </div>
+                            </div>
+                            <label class="toggle"><input type="checkbox" checked
+                                    onchange="prefToggle(this,'SMS Alerts')">
+                                <div class="toggle-track"></div>
+                            </label>
+                        </div>
+                        <div class="pref-row">
+                            <div class="pref-left">
+                                <div class="pref-icon"><i class="fa fa-envelope"></i></div>
+                                <div>
+                                    <div class="pref-lbl">Email Newsletter</div>
+                                    <div class="pref-sub">Weekly digest</div>
+                                </div>
+                            </div>
+                            <label class="toggle"><input type="checkbox" checked
+                                    onchange="prefToggle(this,'Email Newsletter')">
+                                <div class="toggle-track"></div>
+                            </label>
+                        </div>
+                        <div class="pref-row">
+                            <div class="pref-left">
+                                <div class="pref-icon"><i class="fa fa-rupee-sign"></i></div>
+                                <div>
+                                    <div class="pref-lbl">Price Drop Alerts</div>
+                                    <div class="pref-sub">Wishlist price alerts</div>
+                                </div>
+                            </div>
+                            <label class="toggle"><input type="checkbox" checked
+                                    onchange="prefToggle(this,'Price Drop Alerts')">
+                                <div class="toggle-track"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-actions" style="margin-top:20px">
+                        <button class="btn-primary" onclick="showToast('✓ Preferences saved!')">
+                            <i class="fa fa-save" style="margin-right:7px"></i>Save Preferences
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECURITY CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="title-icon"><i class="fa fa-lock"></i></span>Security &amp;
+                        Privacy</div>
+                    <div class="card-sub">Password, two-factor authentication and linked accounts</div>
+                </div>
+                <div class="card-body">
+                    <div class="sec-div">Account Security</div>
+
+                    <div class="sec-row">
+                        <div class="sec-left">
+                            <div class="sec-icon si-green"><i class="fa fa-lock"></i></div>
+                            <div>
+                                <div class="sec-lbl">Password</div>
+                                <div class="sec-sub">Last changed 3 months ago</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                            <span class="sec-status ss-ok">Strong</span>
+                            <button class="btn-sm" onclick="showToast('Password change flow opened!')">Change</button>
+                        </div>
+                    </div>
+
+                    <div class="sec-row">
+                        <div class="sec-left">
+                            <div class="sec-icon si-amber"><i class="fa fa-mobile-alt"></i></div>
+                            <div>
+                                <div class="sec-lbl">Two-Factor Authentication</div>
+                                <div class="sec-sub">+91 98765 43210 (SMS OTP)</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                            <span class="sec-status ss-ok">Enabled</span>
+                            <button class="btn-sm" onclick="showToast('2FA settings opened!')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="sec-row">
+                        <div class="sec-left">
+                            <div class="sec-icon si-pink"><i class="fab fa-google"></i></div>
+                            <div>
+                                <div class="sec-lbl">Linked Google Account</div>
+                                <div class="sec-sub">ajith@gmail.com</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                            <span class="sec-status ss-ok">Linked</span>
+                            <button class="btn-sm" onclick="showToast('Google account unlinked!')">Unlink</button>
+                        </div>
+                    </div>
+
+                    <div class="sec-row">
+                        <div class="sec-left">
+                            <div class="sec-icon si-blue"><i class="fa fa-desktop"></i></div>
+                            <div>
+                                <div class="sec-lbl">Active Sessions</div>
+                                <div class="sec-sub">2 devices currently logged in</div>
+                            </div>
+                        </div>
+                        
+                        <a href="OTP.html" class="btn-sm" onclick="showToast('All other sessions signed out!')">Sign
+                            out all</a>
+                    </div>
+
+                    <div class="sec-div" style="margin-top:22px">Danger Zone</div>
+                    <div class="danger-zone">
+                        <div>
+                            <div class="dz-title"><i class="fa fa-exclamation-triangle"
+                                    style="margin-right:6px"></i>Delete Account</div>
+                            <div class="dz-sub">Permanently remove your account and all data. This cannot be undone.
+                            </div>
+                        </div>
+                        <!-- FIX 1 & 2: anchor tag used directly with btn-danger class, correct filename -->
+                        <a href="Delete.html" class="btn-danger" onclick="return confirmDelete()">
+                            <i class="fa fa-trash"></i> Delete Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast"><i class="fa fa-check-circle"></i> <span id="toast-msg"></span></div>
+
+    <script>
+        function showToast(msg) {
+            const t = document.getElementById('toast'), m = document.getElementById('toast-msg');
+            m.textContent = msg; t.classList.add('show');
+            clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        function toggleMenu() { document.getElementById('menus').classList.toggle('show'); }
+        function closeMenu() { document.getElementById('menus').classList.remove('show'); }
+        window.addEventListener('click', e => {
+            const w = document.getElementById('profileIconWrap');
+            if (w && !w.contains(e.target)) closeMenu();
+        });
+
+        function confirmDelete() {
+            if (confirm('Are you absolutely sure? This will permanently delete your Meesho account.')) {
+                window.location.href = 'Delete.html';
+            }
+            return false;
+        }
+
+        function prefToggle(inp, name) {
+            showToast((inp.checked ? '✓ ' : '✕ ') + name + (inp.checked ? ' enabled' : ' disabled'));
+        }
+
+        const suggestions = [
+            { cat: 'Women', items: ['Saree', 'Kurti', 'Lehenga', 'Tops & Tunics', 'Salwar Suit', 'Blouse'] },
+            { cat: 'Men', items: ['T-Shirt', 'Shirt', 'Jeans', 'Kurta', 'Trousers'] },
+            { cat: 'Electronics', items: ['Bluetooth Headphones', 'Phone Case', 'Charger', 'Smartwatch'] },
+            { cat: 'Kids', items: ['Frock', 'Kids T-Shirt', 'School Bag', 'Toys'] },
+        ];
+        const popular = ['Saree', 'Kurti', 'Tops', 'T-Shirt', 'Headphones', 'Charger', 'Frock'];
+
+        function handleSearchInput(val) {
+            document.getElementById('searchClearBtn').style.display = val ? 'inline' : 'none';
+            showSearchDrop(val);
+        }
+
+        function showSearchDrop(query) {
+            const drop = document.getElementById('searchDropdown');
+            const val = (query !== undefined ? query : document.getElementById('mainSearch').value || '').toLowerCase().trim();
+            drop.innerHTML = '';
+            if (!val) {
+                drop.innerHTML = '<div class="sd-section-label">Popular Searches</div><div class="sd-popular-chips">'
+                    + popular.map(s => `<span class="sd-chip" onclick="selectSuggestion('${s}')">${s}</span>`).join('')
+                    + '</div>';
+            } else {
+                const parts = [];
+                suggestions.forEach(g => {
+                    const f = g.items.filter(i => i.toLowerCase().includes(val));
+                    if (f.length) {
+                        parts.push(`<div class="sd-section-label">${g.cat}</div>`);
+                        f.forEach(item => {
+                            const hi = item.replace(new RegExp(`(${val})`, 'gi'), '<mark>$1</mark>');
+                            parts.push(`<div class="sd-item" onclick="selectSuggestion('${item}')"><i class="fa fa-search"></i><span>${hi}</span></div>`);
+                        });
+                    }
+                });
+                drop.innerHTML = parts.length ? parts.join('') : `<div class="sd-empty">No results for "<strong>${val}</strong>"</div>`;
+            }
+            drop.classList.add('visible');
+        }
+
+        function selectSuggestion(val) {
+            document.getElementById('mainSearch').value = val;
+            document.getElementById('searchClearBtn').style.display = 'inline';
+            document.getElementById('searchDropdown').classList.remove('visible');
+            showToast('Searching for: ' + val);
+        }
+
+        function clearSearchInput() {
+            document.getElementById('mainSearch').value = '';
+            document.getElementById('searchClearBtn').style.display = 'none';
+            document.getElementById('searchDropdown').classList.remove('visible');
+        }
+
+        function doSearchSubmit() {
+            const val = document.getElementById('mainSearch').value.trim();
+            if (val) showToast('Searching for: ' + val);
+            document.getElementById('searchDropdown').classList.remove('visible');
+        }
+
+        document.addEventListener('click', e => {
+            const w = document.getElementById('searchBoxWrap');
+            if (w && !w.contains(e.target)) document.getElementById('searchDropdown').classList.remove('visible');
+        });
+    </script>
+
+</body>
+
+</html>

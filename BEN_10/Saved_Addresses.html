@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Addresses — meesho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --pink: #f43397;
+            --pink-deep: #c2185b;
+            --pink-light: #fce4ec;
+            --pink-pale: #fff5f9;
+            --purple: #9c1a7f;
+            --text: #1a1a2e;
+            --text-sub: #6b6b80;
+            --border: #ede8f0;
+            --bg: #f7f4f9;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 66px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(244, 51, 151, .07);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--pink);
+            letter-spacing: -1.5px;
+            cursor: pointer;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            padding: 6px 14px;
+            width: 420px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .search-box:hover,
+        .search-box:focus-within {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(244, 51, 151, .1);
+        }
+
+        .search-box i {
+            color: #bbb;
+            font-size: 20px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            margin-left: 10px;
+            width: 100%;
+            color: var(--text);
+            background: transparent;
+        }
+
+        .search-box input::placeholder {
+            color: #bbb;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .icon-item {
+            text-align: center;
+            font-size: 12.5px;
+            cursor: pointer;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .icon-item i {
+            font-size: 17px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .icon-item a {
+            font-size: 15px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            background: #fff;
+            padding: 10px 40px;
+            font-size: 12.5px;
+            color: #aaa;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .breadcrumb a {
+            color: var(--pink);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb i {
+            font-size: 18px;
+        }
+
+        /* LAYOUT */
+        .page-wrap {
+            max-width: 1120px;
+            margin: 28px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 252px 1fr;
+            gap: 22px;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: sticky;
+            top: 84px;
+            height: fit-content;
+            box-shadow: 0 3px 16px rgba(0, 0, 0, .05);
+        }
+
+        .sidebar-hero {
+            background: linear-gradient(140deg, var(--purple) 0%, var(--pink) 100%);
+            padding: 26px 20px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -30px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .09);
+        }
+
+        .sidebar-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -28px;
+            left: -18px;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .07);
+        }
+
+        .s-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .22);
+            border: 2px solid rgba(255, 255, 255, .5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 11px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .s-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .s-email {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, .75);
+            margin-top: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .s-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar-nav {
+            padding: 8px 0 12px;
+        }
+
+        .snav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 20px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all .18s;
+            border-left: 3px solid transparent;
+            text-decoration: none;
+        }
+
+        .snav-item i {
+            width: 17px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .snav-item:hover {
+            background: var(--pink-pale);
+            color: var(--pink);
+            border-left-color: var(--pink-light);
+        }
+
+        .snav-item.active {
+            background: var(--pink-light);
+            color: var(--pink);
+            font-weight: 700;
+            border-left-color: var(--pink);
+        }
+
+        .snav-item.danger {
+            color: #c62828;
+        }
+
+        .snav-item.danger:hover {
+            background: #ffebee;
+            border-left-color: #ef9a9a;
+        }
+
+        .snav-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 6px 14px;
+        }
+
+        .snav-badge {
+            margin-left: auto;
+            background: var(--pink);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+        }
+
+        /* MAIN */
+        .main-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 16px rgba(0, 0, 0, .04);
+            overflow: hidden;
+            animation: slideUp .45s ease both;
+        }
+
+        .card-header {
+            padding: 22px 28px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--pink);
+        }
+
+        .card-sub {
+            font-size: 12.5px;
+            color: var(--text-sub);
+            margin: 5px 0 0 46px;
+        }
+
+        .card-body {
+            padding: 22px 28px 26px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 26px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            box-shadow: 0 4px 14px rgba(244, 51, 151, .25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 51, 151, .35);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--pink);
+            border: 1.5px solid var(--pink);
+            border-radius: 9px;
+            padding: 11px 22px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--pink-light);
+        }
+
+        .btn-sm {
+            background: none;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            padding: 6px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-sm:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .btn-sm.danger {
+            border-color: #ef9a9a;
+            color: #c62828;
+        }
+
+        .btn-sm.danger:hover {
+            background: #ffebee;
+            border-color: #c62828;
+        }
+
+        .btn-add {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            box-shadow: 0 4px 14px rgba(244, 51, 151, .25);
+            white-space: nowrap;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 51, 151, .35);
+        }
+
+        /* ADDRESS CARDS */
+        .addr-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .addr-card {
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            position: relative;
+            transition: all .2s;
+            background: #fafafa;
+        }
+
+        .addr-card:hover {
+            border-color: var(--pink-light);
+            box-shadow: 0 4px 18px rgba(244, 51, 151, .1);
+            background: #fff;
+        }
+
+        .addr-card.default {
+            border-color: var(--pink);
+            background: var(--pink-pale);
+        }
+
+        .addr-default-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--pink);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .addr-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--pink);
+            background: var(--pink-light);
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .addr-name {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .addr-line {
+            font-size: 13px;
+            color: var(--text-sub);
+            line-height: 1.55;
+        }
+
+        .addr-phone {
+            font-size: 12.5px;
+            color: var(--text-sub);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .addr-phone i {
+            color: var(--pink);
+            font-size: 11px;
+        }
+
+        .addr-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ADD NEW ADDRESS CARD */
+        .addr-new {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all .2s;
+            min-height: 180px;
+            background: #fafafa;
+        }
+
+        .addr-new:hover {
+            border-color: var(--pink);
+            background: var(--pink-pale);
+        }
+
+        .addr-new-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--pink);
+        }
+
+        .addr-new-label {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+
+        .addr-new-sub {
+            font-size: 12px;
+            color: #bbb;
+        }
+
+        /* MODAL OVERLAY */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 18px;
+            width: 560px;
+            max-width: 95vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+            animation: modalIn .25s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(.95) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 22px 26px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: var(--text-sub);
+            transition: all .2s;
+        }
+
+        .modal-close:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .modal-body {
+            padding: 20px 26px 28px;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text-sub);
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i.iicon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            color: #ccc;
+            pointer-events: none;
+            transition: color .2s;
+        }
+
+        .input-wrap:focus-within i.iicon {
+            color: var(--pink);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 10px 14px 10px 38px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            background: #fff;
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(244, 51, 151, .1);
+        }
+
+        .form-group select {
+            padding-left: 38px;
+            cursor: pointer;
+        }
+
+        .form-group.no-icon input {
+            padding-left: 14px;
+        }
+
+        /* Address Type Selector */
+        .type-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .type-opt input[type="radio"] {
+            display: none;
+        }
+
+        .type-opt label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .type-opt input:checked+label {
+            border-color: var(--pink);
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        .type-opt label:hover {
+            border-color: #f8bbd0;
+            color: var(--pink);
+        }
+
+        /* Default checkbox */
+        .default-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0 0;
+        }
+
+        .default-row input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--pink);
+            cursor: pointer;
+        }
+
+        .default-row label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* DELETE CONFIRM */
+        .del-modal {
+            background: #fff;
+            border-radius: 18px;
+            width: 420px;
+            max-width: 95vw;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+            animation: modalIn .25s ease;
+            text-align: center;
+        }
+
+        .del-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: #ffebee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #c62828;
+            margin: 0 auto 16px;
+        }
+
+        .del-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .del-sub {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 22px;
+        }
+
+        .del-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-danger {
+            background: #c62828;
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-danger:hover {
+            background: #b71c1c;
+        }
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(12px);
+            background: var(--text);
+            color: #fff;
+            padding: 11px 26px;
+            border-radius: 30px;
+            font-size: 13.5px;
+            font-weight: 600;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity .28s, transform .28s;
+            pointer-events: none;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .page-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .addr-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 16px;
+            }
+
+            .search-box {
+                width: 240px;
+            }
+
+            .breadcrumb {
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">meesho</div>
+        <div class="search-box">
+            <i class="fa fa-search"></i>
+            <input type="text" placeholder="Try Saree, Kurti or Search by Product Code">
+        </div>
+        <div class="nav-icons">
+            <div class="icon-item"><a href="becomesupplier.html">Become a Supplier</a></div>
+            <div class="icon-item"><a href="1_investor.html">Investor Relations</a></div>
+            <div class="icon-item"><i class="fa fa-user"></i><span>Profile</span></div>
+            <div class="icon-item"><i class="fa fa-shopping-cart"></i><span>Cart</span></div>
+        </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="Meesho.html">Home</a>
+        <i class="fa fa-chevron-right"></i>
+        <a href="Profile.html">My Profile</a>
+        <i class="fa fa-chevron-right"></i>
+        <span>Saved Addresses</span>
+    </div>
+
+    <!-- PAGE -->
+    <div class="page-wrap">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-hero">
+                <div class="s-avatar">AK</div>
+                <div class="s-name">Ajith Kumar</div>
+                <div class="s-email">ajith@example.com</div>
+                <div class="s-badge"><i class="fa fa-check-circle"></i> Verified Account</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a class="snav-item" href="My_Orders.html"><i class="fa fa-user"></i> My orders</a>
+                <a class="snav-item active" href=""><i class="fa fa-map-marker-alt"></i> Saved Addresses</a>
+                <div class="snav-divider"></div>
+                <a class="snav-item danger" href="OTP.html" onclick="showToast('Logged out!')"><iclass=" fa fa-sign-out-alt ></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN COL -->
+        <div class="main-col">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title"><span class="title-icon"><i
+                                    class="fa fa-map-marker-alt"></i></span>Saved Addresses</div>
+                        <div class="card-sub">Manage your delivery addresses</div>
+                    </div>
+                    <button class="btn-add" onclick="openAddModal()"><i class="fa fa-plus"></i> Add New Address</button>
+                </div>
+                <div class="card-body">
+                    <div class="addr-grid" id="addrGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT / ADD MODAL -->
+    <div class="modal-overlay" id="addrModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Add New Address</div>
+                <button class="modal-close" onclick="closeModal()"><i class="fa fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom:16px">
+                    <div class="form-group" style="margin-bottom:0">
+                        <label>Address Type</label>
+                        <div class="type-row" style="margin-top:6px">
+                            <div class="type-opt"><input type="radio" name="addrType" id="typeHome" value="Home"
+                                    checked><label for="typeHome"><i class="fa fa-home"></i> Home</label></div>
+                            <div class="type-opt"><input type="radio" name="addrType" id="typeWork" value="Work"><label
+                                    for="typeWork"><i class="fa fa-briefcase"></i> Work</label></div>
+                            <div class="type-opt"><input type="radio" name="addrType" id="typeOther"
+                                    value="Other"><label for="typeOther"><i class="fa fa-map-pin"></i> Other</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <div class="input-wrap"><i class="iicon fa fa-user"></i><input type="text" id="fName"
+                                placeholder="Full name"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <div class="input-wrap"><i class="iicon fa fa-phone"></i><input type="text" id="fPhone"
+                                placeholder="+91 XXXXX XXXXX"></div>
+                    </div>
+                    <div class="form-group full">
+                        <label>Flat / House No. / Building</label>
+                        <div class="input-wrap"><i class="iicon fa fa-building"></i><input type="text" id="fLine1"
+                                placeholder="House No., Building, Street"></div>
+                    </div>
+                    <div class="form-group full">
+                        <label>Area / Colony / Locality</label>
+                        <div class="input-wrap"><i class="iicon fa fa-map"></i><input type="text" id="fLine2"
+                                placeholder="Area, Colony, Street, Sector"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <div class="input-wrap"><i class="iicon fa fa-city"></i><input type="text" id="fCity"
+                                placeholder="City"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <div class="input-wrap"><i class="iicon fa fa-map-marked-alt"></i>
+                            <select id="fState" style="padding-left:38px">
+                                <option value="">Select State</option>
+                                <option>Andhra Pradesh</option>
+                                <option>Assam</option>
+                                <option>Bihar</option>
+                                <option>Chhattisgarh</option>
+                                <option>Delhi</option>
+                                <option>Goa</option>
+                                <option>Gujarat</option>
+                                <option>Haryana</option>
+                                <option>Himachal Pradesh</option>
+                                <option>Jharkhand</option>
+                                <option>Karnataka</option>
+                                <option>Kerala</option>
+                                <option>Madhya Pradesh</option>
+                                <option>Maharashtra</option>
+                                <option>Manipur</option>
+                                <option>Meghalaya</option>
+                                <option>Mizoram</option>
+                                <option>Nagaland</option>
+                                <option>Odisha</option>
+                                <option>Punjab</option>
+                                <option>Rajasthan</option>
+                                <option>Sikkim</option>
+                                <option>Tamil Nadu</option>
+                                <option>Telangana</option>
+                                <option>Tripura</option>
+                                <option>Uttar Pradesh</option>
+                                <option>Uttarakhand</option>
+                                <option>West Bengal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>PIN Code</label>
+                        <div class="input-wrap"><i class="iicon fa fa-hashtag"></i><input type="text" id="fPin"
+                                placeholder="6-digit PIN" maxlength="6"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Landmark (Optional)</label>
+                        <div class="input-wrap"><i class="iicon fa fa-location-arrow"></i><input type="text"
+                                id="fLandmark" placeholder="Near school, temple…"></div>
+                    </div>
+                </div>
+                <div class="default-row">
+                    <input type="checkbox" id="fDefault">
+                    <label for="fDefault">Set as default delivery address</label>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" onclick="saveAddress()"><i class="fa fa-check"
+                            style="margin-right:7px"></i>Save Address</button>
+                    <button class="btn-outline" onclick="closeModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRM MODAL -->
+    <div class="modal-overlay" id="delModal">
+        <div class="del-modal">
+            <div class="del-icon"><i class="fa fa-trash"></i></div>
+            <div class="del-title">Delete Address?</div>
+            <div class="del-sub">This address will be permanently removed from your account.</div>
+            <div class="del-actions">
+                <button class="btn-outline" onclick="closeDelModal()">Cancel</button>
+                <button class="btn-danger" onclick="confirmDelete()">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"><i class="fa fa-check-circle"></i> <span id="toast-msg"></span></div>
+
+    <script>
+        // ---- DATA ----
+        let addresses = [
+            { id: 1, type: 'Home', name: 'Ajith Kumar', phone: '+91 98765 43210', line1: 'Flat 402, Sai Krupa Apts', line2: 'Andheri West, Near Station', city: 'Mumbai', state: 'Maharashtra', pin: '400058', landmark: 'Near Andheri Station', isDefault: true },
+            { id: 2, type: 'Work', name: 'Ajith Kumar', phone: '+91 98765 43210', line1: 'Office 7B, Techno Park', line2: 'MIDC Industrial Area', city: 'Pune', state: 'Maharashtra', pin: '411014', landmark: 'Next to City Mall', isDefault: false },
+            { id: 3, type: 'Other', name: 'Priya Kumar', phone: '+91 91234 56789', line1: 'Plot 18, Rose Garden', line2: 'Koramangala 5th Block', city: 'Bengaluru', state: 'Karnataka', pin: '560095', landmark: 'Opp. Apollo Hospital', isDefault: false }
+        ];
+        let nextId = 4;
+        let editingId = null;
+        let deletingId = null;
+
+        // ---- RENDER ----
+        function render() {
+            const grid = document.getElementById('addrGrid');
+            let html = '';
+            addresses.forEach(a => {
+                html += `
+            <div class="addr-card ${a.isDefault ? 'default' : ''}" id="addr-${a.id}">
+                ${a.isDefault ? '<span class="addr-default-badge"><i class="fa fa-star" style="margin-right:4px;font-size:9px"></i>Default</span>' : ''}
+                <div class="addr-type"><i class="fa fa-${typeIcon(a.type)}"></i>${a.type}</div>
+                <div class="addr-name">${a.name}</div>
+                <div class="addr-line">${a.line1},<br>${a.line2},<br>${a.city} – ${a.pin}</div>
+                <div class="addr-phone"><i class="fa fa-phone"></i>${a.phone}</div>
+                ${a.landmark ? `<div class="addr-phone" style="margin-top:3px"><i class="fa fa-location-arrow"></i>${a.landmark}</div>` : ''}
+                <div class="addr-actions">
+                    <button class="btn-sm" onclick="openEditModal(${a.id})"><i class="fa fa-pen" style="margin-right:5px;font-size:11px"></i>Edit</button>
+                    ${!a.isDefault ? `<button class="btn-sm" onclick="setDefault(${a.id})"><i class="fa fa-star" style="margin-right:5px;font-size:11px"></i>Set Default</button>` : ''}
+                    <button class="btn-sm danger" onclick="openDelModal(${a.id})"><i class="fa fa-trash" style="margin-right:5px;font-size:11px"></i>Delete</button>
+                </div>
+            </div>`;
+            });
+            html += `
+        <div class="addr-new" onclick="openAddModal()">
+            <div class="addr-new-icon"><i class="fa fa-plus"></i></div>
+            <div class="addr-new-label">Add New Address</div>
+            <div class="addr-new-sub">Home, Work or any location</div>
+        </div>`;
+            grid.innerHTML = html;
+        }
+
+        function typeIcon(t) { return t === 'Home' ? 'home' : t === 'Work' ? 'briefcase' : 'map-pin'; }
+
+        // ---- MODAL ----
+        function openAddModal() {
+            editingId = null;
+            document.getElementById('modalTitle').textContent = 'Add New Address';
+            clearForm();
+            document.getElementById('fName').value = 'Ajith Kumar';
+            document.getElementById('fPhone').value = '+91 98765 43210';
+            document.getElementById('addrModal').classList.add('open');
+        }
+
+        function openEditModal(id) {
+            editingId = id;
+            const a = addresses.find(x => x.id === id);
+            document.getElementById('modalTitle').textContent = 'Edit Address';
+            document.querySelector(`input[name="addrType"][value="${a.type}"]`).checked = true;
+            document.getElementById('fName').value = a.name;
+            document.getElementById('fPhone').value = a.phone;
+            document.getElementById('fLine1').value = a.line1;
+            document.getElementById('fLine2').value = a.line2;
+            document.getElementById('fCity').value = a.city;
+            document.getElementById('fState').value = a.state;
+            document.getElementById('fPin').value = a.pin;
+            document.getElementById('fLandmark').value = a.landmark || '';
+            document.getElementById('fDefault').checked = a.isDefault;
+            document.getElementById('addrModal').classList.add('open');
+        }
+
+        function closeModal() { document.getElementById('addrModal').classList.remove('open'); }
+
+        function clearForm() {
+            document.getElementById('fName').value = '';
+            document.getElementById('fPhone').value = '';
+            document.getElementById('fLine1').value = '';
+            document.getElementById('fLine2').value = '';
+            document.getElementById('fCity').value = '';
+            document.getElementById('fState').value = '';
+            document.getElementById('fPin').value = '';
+            document.getElementById('fLandmark').value = '';
+            document.getElementById('fDefault').checked = false;
+            document.querySelector('input[name="addrType"][value="Home"]').checked = true;
+        }
+
+        function saveAddress() {
+            const name = document.getElementById('fName').value.trim();
+            const phone = document.getElementById('fPhone').value.trim();
+            const line1 = document.getElementById('fLine1').value.trim();
+            const line2 = document.getElementById('fLine2').value.trim();
+            const city = document.getElementById('fCity').value.trim();
+            const state = document.getElementById('fState').value;
+            const pin = document.getElementById('fPin').value.trim();
+            const landmark = document.getElementById('fLandmark').value.trim();
+            const isDefault = document.getElementById('fDefault').checked;
+            const type = document.querySelector('input[name="addrType"]:checked').value;
+
+            if (!name || !phone || !line1 || !city || !state || !pin) {
+                showToast('⚠️ Please fill all required fields'); return;
+            }
+            if (!/^\d{6}$/.test(pin)) { showToast('⚠️ Enter a valid 6-digit PIN code'); return; }
+
+            if (isDefault) addresses.forEach(a => a.isDefault = false);
+
+            if (editingId !== null) {
+                const idx = addresses.findIndex(x => x.id === editingId);
+                addresses[idx] = { id: editingId, type, name, phone, line1, line2, city, state, pin, landmark, isDefault };
+                showToast('✓ Address updated successfully!');
+            } else {
+                addresses.push({ id: nextId++, type, name, phone, line1, line2, city, state, pin, landmark, isDefault });
+                showToast('✓ New address added!');
+            }
+
+            if (!addresses.some(a => a.isDefault)) addresses[0].isDefault = true;
+            closeModal();
+            render();
+        }
+
+        // ---- DEFAULT ----
+        function setDefault(id) {
+            addresses.forEach(a => a.isDefault = (a.id === id));
+            render();
+            showToast('✓ Default address updated!');
+        }
+
+        // ---- DELETE ----
+        function openDelModal(id) { deletingId = id; document.getElementById('delModal').classList.add('open'); }
+        function closeDelModal() { document.getElementById('delModal').classList.remove('open'); deletingId = null; }
+        function confirmDelete() {
+            if (deletingId === null) return;
+            const wasDefault = addresses.find(a => a.id === deletingId)?.isDefault;
+            addresses = addresses.filter(a => a.id !== deletingId);
+            if (wasDefault && addresses.length) addresses[0].isDefault = true;
+            closeDelModal();
+            render();
+            showToast('Address deleted');
+        }
+
+        // ---- TOAST ----
+        function showToast(msg) {
+            const t = document.getElementById('toast'), m = document.getElementById('toast-msg');
+            m.textContent = msg; t.classList.add('show');
+            clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        // Close modals on overlay click
+        document.getElementById('addrModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+        document.getElementById('delModal').addEventListener('click', function (e) { if (e.target === this) closeDelModal(); });
+
+        // Initial render
+        render();
+    </script>
+</body>
+
+</html>
